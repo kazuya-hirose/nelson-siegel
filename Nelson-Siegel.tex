@@ -1,0 +1,131 @@
+\documentclass[a4paper]{ltjarticle}
+
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{ascmac, bm, cases, framed, fancybox, mathrsfs, here}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true, linkcolor=red, citecolor=blue, urlcolor=orange]{hyperref}
+\usepackage{cleveref}
+
+\usepackage{tikz}
+\usetikzlibrary{intersections,calc,quotes,angles,through,shadows,patterns,positioning,backgrounds,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{wrapfig}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{listings}
+
+% 定理環境
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem*{definition}{定義}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{example}{例}[section]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{注意}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% cleveref の設定
+\crefname{theorem}{定理}{定理}
+\crefname{definition}{定義}{定義}
+\crefname{proposition}{命題}{命題}
+\crefname{lemma}{補題}{補題}
+\crefname{corollary}{系}{系}
+\crefname{example}{例}{例}
+\crefname{remark}{注意}{注意}
+\crefname{figure}{図}{図}
+\crefname{table}{表}{表}
+\crefname{section}{第}{第}
+\creflabelformat{section}{#2#1講#3}
+\crefname{subsection}{第}{第}
+\creflabelformat{subsection}{#2#1節#3}
+% 複数参照の接続詞を日本語に（既定は and / to）
+\newcommand{\crefrangeconjunction}{〜}
+\newcommand{\crefpairconjunction}{と}
+\newcommand{\crefmiddleconjunction}{，}
+\newcommand{\creflastconjunction}{，}
+\newcommand{\crefpairgroupconjunction}{と}
+\newcommand{\crefmiddlegroupconjunction}{，}
+\newcommand{\creflastgroupconjunction}{，}
+% 講・節は2つ目以降にも「第」を付ける（第1講と第2講，第3講〜第5講）
+\crefformat{section}{#2第#1講#3}
+\crefmultiformat{section}{#2第#1講#3}{と#2第#1講#3}{，#2第#1講#3}{，#2第#1講#3}
+\crefrangeformat{section}{#3第#1講#4〜#5第#2講#6}
+\crefformat{subsection}{#2第#1節#3}
+\crefmultiformat{subsection}{#2第#1節#3}{と#2第#1節#3}{，#2第#1節#3}{，#2第#1節#3}
+\crefrangeformat{subsection}{#3第#1節#4〜#5第#2節#6}
+\crefname{appendix}{付録}{付録}
+\crefname{subappendix}{付録}{付録}
+\creflabelformat{appendix}{#2#1#3}
+\creflabelformat{subappendix}{#2#1#3}
+
+\usepackage[explicit]{titlesec}
+
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+
+\renewcommand{\labelenumi}{(\theenumi)}
+\renewcommand{\theenumii}{\arabic{enumii}}
+\newcommand{\relmiddle}[1]{\mathrel{}\middle#1\mathrel{}}
+
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\everymath{\displaystyle}
+
+% 執筆用：原典との照合が必要な箇所（最終版では削除）
+\newcommand{\todo}[1]{\red{[要確認: #1]}}
+
+% 各講末の文献ガイド
+\newenvironment{guide}{\begin{framed}\small\noindent\textbf{この講の文献ガイド}\par\smallskip}{\end{framed}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  frame=single,
+  breaklines=true,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\begin{document}
+
+\title{Nelson--Siegelモデルの変遷\\[2mm]\large ── イールドカーブの「形」を3つの数で語る ──}
+\author{廣瀬和也}
+\date{}
+\maketitle
+
+\begin{abstract}
+\citet{NelsonSiegel1987}のモデルは，3つか4つのパラメータだけで，右上がり・右下がり・こぶ型といったイールドカーブのよくある形を描けるシンプルなモデルである．
+提案から40年近く経った今でも，中央銀行のカーブ推定や金利の予測，マクロ経済の分析などで広く使われている．
+本稿では，このモデルが生まれるまでの研究から始めて，Svenssonによる拡張，Diebold--Liによる動学化，無裁定理論との関係，推計の実際と精度，そして最近の研究までを順に紹介する．
+すべてを詳しく説明するのではなく全体の見取り図を示すことを目的とし，詳細は原典やサーベイ（とくに\citet{DieboldRudebusch2013}）に譲る．
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/00-readme}
+\input{sections/01-intro}
+\input{sections/02-prehistory}
+\input{sections/03-ns}
+\input{sections/04-interpretation}
+\input{sections/05-extension}
+\input{sections/06-dns}
+\input{sections/07-noarbitrage}
+\input{sections/08-estimation}
+\input{sections/09-accuracy}
+\input{sections/10-practice}
+\input{sections/11-recent}
+\input{sections/12-conclusion}
+
+\appendix
+\input{sections/A-appendix}
+
+\bibliographystyle{plainnat-initials}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,127 @@
+% ============================================================
+\newpage
+\section*{本稿の読み方}
+\addcontentsline{toc}{section}{本稿の読み方}
+% ============================================================
+
+Nelson--Siegel（以下NS）モデルは，イールドカーブをたった3つか4つの数で表してしまうモデルである．
+1987年に提案されてから40年近く経つが，中央銀行のカーブ推定から金利予測，マクロ経済の分析まで，今でも当たり前のように使われている．
+本稿では，このモデルが生まれた経緯から最近の研究までを順にたどっていく．
+細部まで自己完結に説明するのではなく，全体の見取り図を示して，詳しいことは原典やサーベイに案内するという方針で書いた．
+
+読むのに必要なのは，回帰分析と時系列分析の基礎，それに債券の利回りについての初歩的な知識くらいである．
+\cref{sec:noarbitrage}では確率微分方程式や無裁定理論が出てくるが，本文では結論と直観だけを述べ，正確な主張や計算は\cref{sec:appendix}に回した．
+この講は飛ばしても，あとの講を読むのに困ることはない．
+
+話の流れはおおよそ次のとおりである．
+まず\cref{sec:intro,sec:prehistory}で，イールドカーブの基本的な概念と，NS以前にどんな推定方法があったのかを確認する．
+\cref{sec:ns,sec:interpretation,sec:extension}がNSモデルそのものの話で，式の導出，3つの係数の解釈，Svenssonモデルなどの拡張を扱う．
+\cref{sec:dns,sec:noarbitrage}では，NSを時系列モデルにしたDiebold--Liの動学的NSと，それが無裁定理論とどう関わるかを見る．
+\cref{sec:estimation,sec:accuracy,sec:practice}は実際に使う人向けで，推計のときにつまずきやすい点，当てはまりや予測の精度，中央銀行などでの使われ方を整理した．
+最後に\cref{sec:recent}で近年の研究を紹介し，\cref{sec:conclusion}で全体をまとめる．
+
+各講の終わりには，次に読むとよい文献を短く挙げておいた．
+興味のある講だけをつまみ食いして，そこから原典に進んでもらえればと思う．
+主な出来事の年表を\cref{tab:timeline}に載せておく．
+
+{\small
+\begin{longtable}{@{}p{0.07\textwidth}p{0.88\textwidth}@{}}
+\caption{Nelson--Siegelモデル関連の主な年表（\textcolor{gray}{灰色}は金融市場・金融政策の出来事）}\label{tab:timeline}\\
+\toprule
+年 & 出来事 \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small（\cref{tab:timeline}の続き）}\\
+\toprule
+年 & 出来事 \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r@{}}{\small（次ページへ続く）}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{2}{@{}l}{\textbf{NS以前：曲線推定と均衡モデル}}\\
+1971 & \citet{McCulloch1971}：多項式スプラインによる割引関数の推定 \\
+1975 & \citet{McCulloch1975}：3次スプラインへの拡張と税の効果の調整 \\
+1977 & \citet{Vasicek1977}：平均回帰する短期金利による均衡モデル \\
+1982 & \citet{VasicekFong1982}：指数スプライン \\
+1984 & \citet{ChambersCarletonWaldman1984}：多項式による期間構造の推定 \\
+1985 & \citet{CIR1985}：金利が負にならない平方根過程のモデル \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{NSの誕生と静学的な拡張}}\\
+1987 & \textbf{\citet{NelsonSiegel1987}：NSモデルの提案} \\
+1987 & \citet{FamaBliss1987}：ブートストラップ法による利回り．のちの実証研究の標準データに \\
+1991 & \citet{LittermanScheinkman1991}：主成分分析で水準・傾き・曲率の3因子を発見 \\
+1992 & \citet{HJM1992}：フォワードレートを直接モデル化するHJMフレームワーク \\
+1994 & \citet{Svensson1994}：2つ目のこぶを加えたNSS（Svensson）モデル \\
+1995 & \citet{Black1995}：シャドーレートの考え方 \\
+1997 & \citet{Bliss1997}：Fama--Bliss法・スプライン・拡張NSなどの推定手法の比較 \\
+1999 & \citet{BolderStreliski1999}：カナダ銀行での推定手法の検討 \\
+1999 & \citet{BjorkChristensen1999}，\citet{Filipovic1999}：NS族と無裁定モデルが整合しないことを証明 \\
+2000 & \citet{DaiSingleton2000}：アフィン期間構造モデルの体系的な分類 \\
+2001 & \citet{AndersonSleath2001}：イングランド銀行のスプライン法 \\
+2001 & \citet{CairnsPritchard2001}：NS型モデルの推定値の不安定性（ドイツ） \\
+2002 & \citet{Duffee2002}：リスクの市場価格を工夫したアフィン・モデルの予測 \\
+2002 & \citet{KawasakiAndo2002}：正則化した非線形回帰による日本国債のカーブ推定 \\
+2005 & \citet{BIS2005}：各国中央銀行の推定手法の調査．多くがNS/NSSを採用 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{動学化と無裁定化}}\\
+2006 & \textbf{\citet{DieboldLi2006}：動学的NS（DNS）と予測} \\
+2006 & \citet{DRA2006}：状態空間表現とマクロ経済変数を含むイールド・マクロモデル \\
+2007 & \citet{GSW2007}：FRBの米国債イールドカーブ（NS/NSS型）の推定と公開 \\
+2007 & \citet{DePooter2007}：NS系モデルの当てはまりと予測の比較 \\
+2008 & \citet{DieboldLiYue2008}：複数国のカーブに共通するグローバル因子 \\
+2008 & \citet{Monch2008}：多数のマクロ変数を使う無裁定FAVAR \\
+2008 & \citet{FujiiTakaoka2008}：日本のデータでのNSとマクロ経済の実証分析 \\
+2008 & \textcolor{gray}{世界金融危機．その後，米欧で政策金利がゼロ近くに} \\
+2009 & \citet{CDR2009}：5因子の一般化NSモデル \\
+2009 & \citet{BianchiMumtazSurico2009}：時変係数と確率的ボラティリティを持つDNS（英国） \\
+2010 & \citet{KoopmanMalleeVanderWel2010}：時変 $\lambda$ と時変ボラティリティのDNS \\
+2010 & \citet{GilliGrosseSchumann2010}：差分進化によるNSSの推計 \\
+2010 & \citet{LauriniHotta2010}：DNSのベイズ推計 \\
+2011 & \textbf{\citet{CDR2011}：無裁定NS（AFNS）モデル} \\
+2011 & \citet{CoroneoNyholmVidovaKoleva2011}：NSは実証的にはほぼ無裁定 \\
+2011 & \citet{JSZ2011}：無裁定制約は因子の予測にほとんど影響しない \\
+2011 & \citet{YuZivot2011}：社債のイールドカーブへのDNSの応用 \\
+2012 & \citet{HaysShenHuang2012}：関数動学因子モデルによるカーブの予測 \\
+2012 & \citet{KikuchiShintani2012}：日本国債での推定手法の比較 \\
+2013 & \citet{DieboldRudebusch2013}：DNSアプローチの教科書 \\
+2013 & \citet{AnnaertEtAl2013}：多重共線性へのリッジ回帰 \\
+2013 & \citet{Duffee2013}：金利予測のサーベイ（ランダムウォークは手ごわい） \\
+2013 & \textcolor{gray}{日本銀行が量的・質的金融緩和を導入} \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{ゼロ金利・マイナス金利のもとで}}\\
+2012 & \citet{KimSingleton2012}：日本国債のデータによるシャドーレート型モデルの推定 \\
+2012 & \citet{Krippner2012}：シャドーレートNSのフォワードレートの近似式 \\
+2013 & \citet{IchiueUeno2013}：ゼロ下限を考えたタームプレミアムの推計（日本・米国・英国） \\
+2013 & \citet{Krippner2013}：シャドーレートによる金融政策スタンスの測定 \\
+2015 & \citet{Krippner2015}：ゼロ下限のもとでの期間構造モデルの解説書 \\
+2015 & \citet{ChristensenRudebusch2015}：シャドーレートAFNSの日本国債への適用 \\
+2015 & \citet{HeviaEtAl2015}：マルコフ・スイッチングを入れたDNS \\
+2016 & \citet{WuXia2016}：米国のシャドーレートの推定 \\
+2016 & \citet{CoroneoGiannoneModugno2016}：カーブに表れないマクロ情報の予測力 \\
+2016 & \citet{MiyakeHattori2016}：日本の国債・準ソブリン債のカーブ推定の動向 \\
+2016 & \textcolor{gray}{日本銀行がマイナス金利政策とイールドカーブ・コントロールを導入} \\
+2017 & \citet{LevantMa2017}：レジームで因子の動きが変わるDNS \\
+2019 & \citet{Kikuchi2019}：超低金利のもとでの日本国債のゼロクーポン金利推定 \\
+2020 & \citet{Krippner2020}：シャドーレートの推定値は推計の設定に敏感 \\
+2021 & \citet{Sekine2021}：日次データによるNS推計と非伝統的金融政策（日本） \\
+2022 & \citet{KoedaSekine2022}：$\lambda$ とタームプレミアム（日本） \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{機械学習との融合と金利環境の変化}}\\
+2021 & \citet{BianchiBuchnerTamoni2021}：機械学習による債券リスクプレミアムの予測 \\
+2023 & \citet{Hattori2023book}：日本国債市場の入門書 \\
+2024 & \citet{RichmanScognamiglio2024}：深層学習による複数イールドカーブのモデリング \\
+2024 & \citet{HatayamaIwasaki2024}：NSとマクロ変数による日本の均衡イールドカーブの推計 \\
+2024 & \citet{KimPriebsch2024}：米国債のシャドーレートモデルの構造変化 \\
+2024 & \textcolor{gray}{日本銀行がマイナス金利政策を解除し，イールドカーブ・コントロールを終了} \\
+2025 & \citet{OpschoorVanderWel2025}：ゼロ下限を滑らかに入れたシャドーレートDNS \\
+2025 & \citet{Shiratsuka2025}：時変 $\lambda$ のDNSによる日本の金融政策の評価 \\
+2025 & \citet{Shiratsuka2025YCC}：NSモデルによるイールドカーブ・コントロールの分析 \\
+2025 & \citet{GaoHyndman2025}：動学的NSとHJMの無裁定条件をニューラルネットで結合（プレプリント） \\
+2026 & \citet{ChristensenSpiegel2026}：AFNS型モデルによる日本の物価連動国債の流動性プレミアム \\
+2026 & \citet{OiShiratsukaYoneyama2026}：NS型シャドーレートモデルの日本国債での比較 \\
+2026 & \citet{KooikerEtAl2026}：因子負荷をニューラルネットで置き換えたNS \\
+\end{longtable}
+}

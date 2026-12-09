@@ -1,0 +1,98 @@
+% ============================================================
+\section{3因子の解釈：水準・傾き・曲率}\label{sec:interpretation}
+% ============================================================
+
+NSモデルがこれほど長く使われてきたいちばんの理由は，パラメータの意味がわかりやすいことだと思う．
+この講では，\eqref{eq:dl}の3つの係数がカーブの水準・傾き・曲率に対応していることを見ていく．
+
+\subsection{因子負荷の形}
+
+\eqref{eq:dl}は，3つの係数 $\beta_1,\beta_2,\beta_3$ に満期 $\tau$ の関数である重み（\textbf{因子負荷}）
+\[
+  1,\qquad \frac{1-e^{-\lambda\tau}}{\lambda\tau},\qquad \frac{1-e^{-\lambda\tau}}{\lambda\tau}-e^{-\lambda\tau}
+\]
+を掛けて足したものと読める．
+これらをグラフにしたのが\cref{fig:loadings}である．
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.75\textwidth, height=6cm,
+  xlabel={満期（月）}, ylabel={因子負荷},
+  xmin=0, xmax=120, ymin=0, ymax=1.1,
+  legend pos=north east, legend cell align=left,
+  grid=major, grid style={dotted}
+]
+\addplot[thick, black, domain=0:120, samples=2] {1};
+\addlegendentry{水準 $\beta_1$}
+\addplot[thick, blue, dashed, domain=0.01:120, samples=120] {(1-exp(-0.0609*x))/(0.0609*x)};
+\addlegendentry{傾き $\beta_2$}
+\addplot[thick, red, dashdotted, domain=0.01:120, samples=120] {(1-exp(-0.0609*x))/(0.0609*x) - exp(-0.0609*x)};
+\addlegendentry{曲率 $\beta_3$}
+\end{axis}
+\end{tikzpicture}
+\caption{Nelson--Siegelモデルの因子負荷（$\lambda=0.0609$，\citet{DieboldLi2006}の設定）}
+\label{fig:loadings}
+\end{figure}
+
+$\beta_1$ の因子負荷はどの年限でも1なので，$\beta_1$ が増えるとカーブ全体が平行に上がる．
+$\beta_1$ は超長期金利 $y(\infty)$ そのものでもあり，これが\textbf{水準}（level）の因子である．
+
+$\beta_2$ の因子負荷は短期で1に近く，満期が延びるにつれて0まで単調に下がっていく．
+$\beta_2$ が増えると短期金利のほうが長期金利より大きく上がり，カーブは平らになる．
+$y(\infty)-y(0)=-\beta_2$ なので，$-\beta_2$ は長短スプレッドにあたる．
+これが\textbf{傾き}（slope）の因子である．
+
+$\beta_3$ の因子負荷は短期でも長期でも0に近く，中期でいちばん大きくなる．
+$\beta_3$ が増えると中期のあたりだけが持ち上がり，こぶが大きくなる．
+これが\textbf{曲率}（curvature）の因子である．
+傾き負荷が単調に減ることや，曲率負荷の最大点については\cref{app:loadings}で証明する．
+
+もっとも，原論文\citep{NelsonSiegel1987}では，3つの係数は長期・短期・中期の成分として説明されていた．
+水準・傾き・曲率という読み方をはっきり打ち出したのは\citet{DieboldLi2006}である．
+彼らは長期・短期・中期という読み方もできると断ったうえで水準・傾き・曲率の解釈を前に出し，それを時系列モデルとして扱う道を開いた．
+
+\subsection{減衰パラメータ $\lambda$ の役割}
+
+$\lambda$ は因子負荷がどのくらい速く減衰するかを決める．
+$\lambda$ が大きいと傾き負荷はすぐに小さくなり，短期側の動きをよくとらえる．
+$\lambda$ が小さいと減衰がゆっくりになり，長期側の動きをとらえやすくなる．
+曲率負荷が最大になる満期も $\lambda$ で決まる．
+
+\citet{DieboldLi2006}は，曲率負荷の山の位置として2年か3年がよく使われることから，その間をとって30ヶ月で山になるように $\lambda=0.0609$（満期は月単位）と固定した．
+細かくいうと，曲率負荷が最大になるのは $\lambda\tau\approx1.793$ のときなので，$\lambda=0.0609$ だと山は約29.4ヶ月にくる（\cref{app:loadings}）．
+どちらにしても，$\lambda$ を固定すればモデルは完全に線形になり，推計はずっと楽になる．
+ただ，$\lambda$ を時点ごとに推定するべきか，時間とともに動かすべきかは，その後の研究で大きな論点になった（\cref{sec:dns,sec:recent}）．
+
+日本のように低金利が長く続いたところでは，$\lambda$ の動きそのものにも意味がある．
+\citet{KoedaSekine2022}は低金利のもとでの $\lambda$ の変動とタームプレミアムの関係を論じている．
+\citet{Sekine2021}は日本の日次データを使い，量的・質的金融緩和の導入が決まったころから $\lambda$ が少しずつ下がっていったことを報告している．
+
+\subsection{主成分分析との対応}
+
+NSの3因子は，\citet{LittermanScheinkman1991}が主成分分析で見つけた水準・傾き・曲率の3因子とよく似ている．
+\citet{DieboldLi2006}は，各時点で推定したNSの係数が，カーブから直接作った代理変数とよく相関することを示した．
+代理変数は，水準が長期金利，傾きが長短スプレッド，曲率が中期金利の2倍から短期金利と長期金利を引いたものである．
+
+とはいえ，両者は同じものではない．
+主成分分析の因子負荷はデータから推定するので，サンプル期間や使う満期によって形が変わる．
+NSの因子負荷は\eqref{eq:dl}で形が最初から決まっていて，$\lambda$ さえわかればどの満期についても計算できる．
+だからNSでは，データにない満期への内挿や外挿がごく自然にできる．
+因子負荷の形をあらかじめ縛っておくというこの見方は，\cref{sec:recent}で紹介する関数データ解析やニューラルネットを使った拡張を理解するときにも役に立つ．
+
+\subsection{経済的な解釈}
+
+3つの因子には経済的な意味づけもされている．
+\citet{DRA2006}はNSの因子とマクロ経済変数を一緒にモデル化し，水準因子はインフレ率と，傾き因子は経済の稼働率や政策金利と強く結びついていることを示した．
+長期金利の水準には長い目で見たインフレ期待が，長短スプレッドには景気と金融政策の状況が出る，と考えれば納得しやすい．
+曲率因子については，はっきりしたマクロ経済上の意味は見つかっていない．
+
+\begin{guide}
+\begin{itemize}
+  \item \citet{DieboldLi2006}：水準・傾き・曲率としての解釈と，$\lambda$ の固定
+  \item \citet{LittermanScheinkman1991}：主成分分析による3因子構造
+  \item \citet{DRA2006}：因子とマクロ経済の関係
+  \item \citet{KoedaSekine2022}，\citet{Sekine2021}：日本の低金利環境での $\lambda$ の変動
+\end{itemize}
+\end{guide}

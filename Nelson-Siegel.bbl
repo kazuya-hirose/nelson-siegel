@@ -1,0 +1,392 @@
+\begin{thebibliography}{76}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anderson and Sleath(2001)]{AndersonSleath2001}
+N.~Anderson and J.~Sleath.
+\newblock New estimates of the {UK} real and nominal yield curves.
+\newblock Working Paper 126, Bank of England, 2001.
+
+\bibitem[Annaert et~al.(2013)Annaert, Claes, De~Ceuster, and Zhang]{AnnaertEtAl2013}
+J.~Annaert, A.~G.~P. Claes, M.~J.~K. De~Ceuster, and H.~Zhang.
+\newblock Estimating the spot rate curve using the {Nelson--Siegel} model: A ridge regression approach.
+\newblock \emph{International Review of Economics \& Finance}, 27:\penalty0 482--496, 2013.
+
+\bibitem[{Bank for International Settlements}(2005)]{BIS2005}
+{Bank for International Settlements}.
+\newblock Zero-coupon yield curves: Technical documentation.
+\newblock BIS Papers~25, Bank for International Settlements, 2005.
+
+\bibitem[Bianchi et~al.(2021)Bianchi, B{\"u}chner, and Tamoni]{BianchiBuchnerTamoni2021}
+D.~Bianchi, M.~B{\"u}chner, and A.~Tamoni.
+\newblock Bond risk premiums with machine learning.
+\newblock \emph{Review of Financial Studies}, 34\penalty0 (2):\penalty0 1046--1089, 2021.
+
+\bibitem[Bianchi et~al.(2009)Bianchi, Mumtaz, and Surico]{BianchiMumtazSurico2009}
+F.~Bianchi, H.~Mumtaz, and P.~Surico.
+\newblock The great moderation of the term structure of {UK} interest rates.
+\newblock \emph{Journal of Monetary Economics}, 56\penalty0 (6):\penalty0 856--871, 2009.
+
+\bibitem[Bj{\"o}rk and Christensen(1999)]{BjorkChristensen1999}
+T.~Bj{\"o}rk and B.~J. Christensen.
+\newblock Interest rate dynamics and consistent forward rate curves.
+\newblock \emph{Mathematical Finance}, 9\penalty0 (4):\penalty0 323--348, 1999.
+
+\bibitem[Black(1995)]{Black1995}
+F.~Black.
+\newblock Interest rates as options.
+\newblock \emph{Journal of Finance}, 50\penalty0 (5):\penalty0 1371--1376, 1995.
+
+\bibitem[Bliss(1997)]{Bliss1997}
+R.~R. Bliss.
+\newblock Testing term structure estimation methods.
+\newblock \emph{Advances in Futures and Options Research}, 9:\penalty0 197--231, 1997.
+
+\bibitem[Bolder and Str{\'e}liski(1999)]{BolderStreliski1999}
+D.~Bolder and D.~Str{\'e}liski.
+\newblock Yield curve modelling at the {Bank of Canada}.
+\newblock Technical Report~84, Bank of Canada, 1999.
+
+\bibitem[Cairns and Pritchard(2001)]{CairnsPritchard2001}
+A.~J.~G. Cairns and D.~J. Pritchard.
+\newblock Stability of models for the term structure of interest rates with application to {German} market data.
+\newblock \emph{British Actuarial Journal}, 7\penalty0 (3):\penalty0 467--507, 2001.
+
+\bibitem[Chambers et~al.(1984)Chambers, Carleton, and Waldman]{ChambersCarletonWaldman1984}
+D.~R. Chambers, W.~T. Carleton, and D.~W. Waldman.
+\newblock A new approach to estimation of the term structure of interest rates.
+\newblock \emph{Journal of Financial and Quantitative Analysis}, 19\penalty0 (3):\penalty0 233--252, 1984.
+
+\bibitem[Christensen and Rudebusch(2015)]{ChristensenRudebusch2015}
+J.~H.~E. Christensen and G.~D. Rudebusch.
+\newblock Estimating shadow-rate term structure models with near-zero yields.
+\newblock \emph{Journal of Financial Econometrics}, 13\penalty0 (2):\penalty0 226--259, 2015.
+
+\bibitem[Christensen and Spiegel(2026)]{ChristensenSpiegel2026}
+J.~H.~E. Christensen and M.~M. Spiegel.
+\newblock Inflation expectations, liquidity premia and global spillovers in {Japanese} bond markets.
+\newblock Working Paper 2024-12, Federal Reserve Bank of San Francisco, 2026.
+
+\bibitem[Christensen et~al.(2009)Christensen, Diebold, and Rudebusch]{CDR2009}
+J.~H.~E. Christensen, F.~X. Diebold, and G.~D. Rudebusch.
+\newblock An arbitrage-free generalized {Nelson--Siegel} term structure model.
+\newblock \emph{Econometrics Journal}, 12\penalty0 (3):\penalty0 C33--C64, 2009.
+
+\bibitem[Christensen et~al.(2011)Christensen, Diebold, and Rudebusch]{CDR2011}
+J.~H.~E. Christensen, F.~X. Diebold, and G.~D. Rudebusch.
+\newblock The affine arbitrage-free class of {Nelson--Siegel} term structure models.
+\newblock \emph{Journal of Econometrics}, 164\penalty0 (1):\penalty0 4--20, 2011.
+
+\bibitem[Coroneo et~al.(2011)Coroneo, Nyholm, and Vidova-Koleva]{CoroneoNyholmVidovaKoleva2011}
+L.~Coroneo, K.~Nyholm, and R.~Vidova-Koleva.
+\newblock How arbitrage-free is the {Nelson--Siegel} model?
+\newblock \emph{Journal of Empirical Finance}, 18\penalty0 (3):\penalty0 393--407, 2011.
+
+\bibitem[Coroneo et~al.(2016)Coroneo, Giannone, and Modugno]{CoroneoGiannoneModugno2016}
+L.~Coroneo, D.~Giannone, and M.~Modugno.
+\newblock Unspanned macroeconomic factors in the yield curve.
+\newblock \emph{Journal of Business \& Economic Statistics}, 34\penalty0 (3):\penalty0 472--485, 2016.
+
+\bibitem[Cox et~al.(1985)Cox, Ingersoll, and Ross]{CIR1985}
+J.~C. Cox, J.~E. Ingersoll, and S.~A. Ross.
+\newblock A theory of the term structure of interest rates.
+\newblock \emph{Econometrica}, 53\penalty0 (2):\penalty0 385--407, 1985.
+
+\bibitem[Dai and Singleton(2000)]{DaiSingleton2000}
+Q.~Dai and K.~J. Singleton.
+\newblock Specification analysis of affine term structure models.
+\newblock \emph{Journal of Finance}, 55\penalty0 (5):\penalty0 1943--1978, 2000.
+
+\bibitem[De~Pooter(2007)]{DePooter2007}
+M.~De~Pooter.
+\newblock Examining the {Nelson--Siegel} class of term structure models.
+\newblock Discussion Paper 07-043/4, Tinbergen Institute, 2007.
+
+\bibitem[de~Rezende and Ferreira(2013)]{DeRezendeFerreira2013}
+R.~B. de~Rezende and M.~S. Ferreira.
+\newblock Modeling and forecasting the yield curve by an extended {Nelson--Siegel} class of models: A quantile autoregression approach.
+\newblock \emph{Journal of Forecasting}, 32\penalty0 (2):\penalty0 111--123, 2013.
+
+\bibitem[Diebold and Li(2006)]{DieboldLi2006}
+F.~X. Diebold and C.~Li.
+\newblock Forecasting the term structure of government bond yields.
+\newblock \emph{Journal of Econometrics}, 130\penalty0 (2):\penalty0 337--364, 2006.
+
+\bibitem[Diebold and Rudebusch(2013)]{DieboldRudebusch2013}
+F.~X. Diebold and G.~D. Rudebusch.
+\newblock \emph{Yield Curve Modeling and Forecasting: The Dynamic {Nelson--Siegel} Approach}.
+\newblock Princeton University Press, 2013.
+
+\bibitem[Diebold et~al.(2006)Diebold, Rudebusch, and Aruoba]{DRA2006}
+F.~X. Diebold, G.~D. Rudebusch, and S.~B. Aruoba.
+\newblock The macroeconomy and the yield curve: A dynamic latent factor approach.
+\newblock \emph{Journal of Econometrics}, 131\penalty0 (1--2):\penalty0 309--338, 2006.
+
+\bibitem[Diebold et~al.(2008)Diebold, Li, and Yue]{DieboldLiYue2008}
+F.~X. Diebold, C.~Li, and V.~Z. Yue.
+\newblock Global yield curve dynamics and interactions: A dynamic {Nelson--Siegel} approach.
+\newblock \emph{Journal of Econometrics}, 146\penalty0 (2):\penalty0 351--363, 2008.
+
+\bibitem[Duffee(2002)]{Duffee2002}
+G.~R. Duffee.
+\newblock Term premia and interest rate forecasts in affine models.
+\newblock \emph{Journal of Finance}, 57\penalty0 (1):\penalty0 405--443, 2002.
+
+\bibitem[Duffee(2011)]{Duffee2011WP}
+G.~R. Duffee.
+\newblock Forecasting with the term structure: The role of no-arbitrage restrictions.
+\newblock Economics Working Paper 576, Johns Hopkins University, 2011.
+
+\bibitem[Duffee(2013)]{Duffee2013}
+G.~R. Duffee.
+\newblock Forecasting interest rates.
+\newblock In G.~Elliott and A.~Timmermann, editors, \emph{Handbook of Economic Forecasting}, volume~2A, pages 385--426. Elsevier, 2013.
+
+\bibitem[Exterkate et~al.(2013)Exterkate, van Dijk, Heij, and Groenen]{ExterkateEtAl2013}
+P.~Exterkate, D.~van Dijk, C.~Heij, and P.~J.~F. Groenen.
+\newblock Forecasting the yield curve in a data-rich environment using the factor-augmented {Nelson--Siegel} model.
+\newblock \emph{Journal of Forecasting}, 32\penalty0 (3):\penalty0 193--214, 2013.
+
+\bibitem[Fama and Bliss(1987)]{FamaBliss1987}
+E.~F. Fama and R.~R. Bliss.
+\newblock The information in long-maturity forward rates.
+\newblock \emph{American Economic Review}, 77\penalty0 (4):\penalty0 680--692, 1987.
+
+\bibitem[Filipovi{\'c}(1999)]{Filipovic1999}
+D.~Filipovi{\'c}.
+\newblock A note on the {Nelson--Siegel} family.
+\newblock \emph{Mathematical Finance}, 9\penalty0 (4):\penalty0 349--359, 1999.
+
+\bibitem[Gao and Hyndman(2025)]{GaoHyndman2025}
+X.~Gao and C.~Hyndman.
+\newblock Arbitrage-free bond and yield curve forecasting with neural filters under {HJM} constraints.
+\newblock arXiv preprint arXiv:2511.17892, 2025.
+
+\bibitem[Gilli et~al.(2010)Gilli, Gro{\ss}e, and Schumann]{GilliGrosseSchumann2010}
+M.~Gilli, S.~Gro{\ss}e, and E.~Schumann.
+\newblock Calibrating the {Nelson--Siegel--Svensson} model.
+\newblock Working Paper 031, COMISEF, 2010.
+
+\bibitem[G{\"u}rkaynak et~al.(2007)G{\"u}rkaynak, Sack, and Wright]{GSW2007}
+R.~S. G{\"u}rkaynak, B.~Sack, and J.~H. Wright.
+\newblock The {U.S.} treasury yield curve: 1961 to the present.
+\newblock \emph{Journal of Monetary Economics}, 54\penalty0 (8):\penalty0 2291--2304, 2007.
+
+\bibitem[Hatayama and Iwasaki(2024)]{HatayamaIwasaki2024}
+Y.~Hatayama and Y.~Iwasaki.
+\newblock Estimating the natural yield curve in {Japan} using a {VAR} with common trends.
+\newblock Bank of Japan Working Paper 24-E-17, Bank of Japan, 2024.
+
+\bibitem[Hautsch and Yang(2012)]{HautschYang2012}
+N.~Hautsch and F.~Yang.
+\newblock Bayesian inference in a stochastic volatility {Nelson--Siegel} model.
+\newblock \emph{Computational Statistics \& Data Analysis}, 56\penalty0 (11):\penalty0 3774--3792, 2012.
+
+\bibitem[Hays et~al.(2012)Hays, Shen, and Huang]{HaysShenHuang2012}
+S.~Hays, H.~Shen, and J.~Z. Huang.
+\newblock Functional dynamic factor models with application to yield curve forecasting.
+\newblock \emph{Annals of Applied Statistics}, 6\penalty0 (3):\penalty0 870--894, 2012.
+
+\bibitem[Heath et~al.(1992)Heath, Jarrow, and Morton]{HJM1992}
+D.~Heath, R.~Jarrow, and A.~Morton.
+\newblock Bond pricing and the term structure of interest rates: A new methodology for contingent claims valuation.
+\newblock \emph{Econometrica}, 60\penalty0 (1):\penalty0 77--105, 1992.
+
+\bibitem[Hevia et~al.(2015)Hevia, Gonzalez-Rozada, Sola, and Spagnolo]{HeviaEtAl2015}
+C.~Hevia, M.~Gonzalez-Rozada, M.~Sola, and F.~Spagnolo.
+\newblock Estimating and forecasting the yield curve using a {Markov} switching dynamic {Nelson} and {Siegel} model.
+\newblock \emph{Journal of Applied Econometrics}, 30\penalty0 (6):\penalty0 987--1009, 2015.
+
+\bibitem[Ichiue and Ueno(2013)]{IchiueUeno2013}
+H.~Ichiue and Y.~Ueno.
+\newblock Estimating term premia at the zero bound: An analysis of {Japanese}, {US}, and {UK} yields.
+\newblock Bank of Japan Working Paper 13-E-8, Bank of Japan, 2013.
+
+\bibitem[Joslin et~al.(2011)Joslin, Singleton, and Zhu]{JSZ2011}
+S.~Joslin, K.~J. Singleton, and H.~Zhu.
+\newblock A new perspective on {Gaussian} dynamic term structure models.
+\newblock \emph{Review of Financial Studies}, 24\penalty0 (3):\penalty0 926--970, 2011.
+
+\bibitem[Kim and Priebsch(2024)]{KimPriebsch2024}
+D.~H. Kim and M.~A. Priebsch.
+\newblock Are shadow rate models of the {Treasury} yield curve structurally stable?
+\newblock \emph{Journal of Financial and Quantitative Analysis}, 59\penalty0 (7):\penalty0 3500--3530, 2024.
+
+\bibitem[Kim and Singleton(2012)]{KimSingleton2012}
+D.~H. Kim and K.~J. Singleton.
+\newblock Term structure models and the zero bound: An empirical investigation of {Japanese} yields.
+\newblock \emph{Journal of Econometrics}, 170\penalty0 (1):\penalty0 32--49, 2012.
+
+\bibitem[Koeda and Sekine(2022)]{KoedaSekine2022}
+J.~Koeda and A.~Sekine.
+\newblock {Nelson--Siegel} decay factor and term premia in {Japan}.
+\newblock \emph{Journal of the Japanese and International Economies}, 64:\penalty0 101204, 2022.
+
+\bibitem[Kooiker et~al.(2026)Kooiker, van Brummelen, Schaumburg, and Zamojski]{KooikerEtAl2026}
+S.~Kooiker, J.~van Brummelen, J.~Schaumburg, and M.~Zamojski.
+\newblock Self-driving neural networks for term structure modeling.
+\newblock Discussion Paper TI 2026-007/III, Tinbergen Institute, 2026.
+
+\bibitem[Koopman et~al.(2010)Koopman, Mallee, and van~der Wel]{KoopmanMalleeVanderWel2010}
+S.~J. Koopman, M.~I.~P. Mallee, and M.~van~der Wel.
+\newblock Analyzing the term structure of interest rates using the dynamic {Nelson--Siegel} model with time-varying parameters.
+\newblock \emph{Journal of Business \& Economic Statistics}, 28\penalty0 (3):\penalty0 329--343, 2010.
+
+\bibitem[Krippner(2012)]{Krippner2012}
+L.~Krippner.
+\newblock Modifying {Gaussian} term structure models when interest rates are near the zero lower bound.
+\newblock Discussion Paper 2012/02, Reserve Bank of New Zealand, 2012.
+
+\bibitem[Krippner(2013)]{Krippner2013}
+L.~Krippner.
+\newblock Measuring the stance of monetary policy in zero lower bound environments.
+\newblock \emph{Economics Letters}, 118\penalty0 (1):\penalty0 135--138, 2013.
+
+\bibitem[Krippner(2015)]{Krippner2015}
+L.~Krippner.
+\newblock \emph{Zero Lower Bound Term Structure Modeling: A Practitioner's Guide}.
+\newblock Palgrave Macmillan, 2015.
+
+\bibitem[Krippner(2020)]{Krippner2020}
+L.~Krippner.
+\newblock A note of caution on shadow rate estimates.
+\newblock \emph{Journal of Money, Credit and Banking}, 52\penalty0 (4):\penalty0 951--962, 2020.
+
+\bibitem[Laurini and Hotta(2010)]{LauriniHotta2010}
+M.~P. Laurini and L.~K. Hotta.
+\newblock Bayesian extensions to {Diebold--Li} term structure model.
+\newblock \emph{International Review of Financial Analysis}, 19\penalty0 (5):\penalty0 342--350, 2010.
+
+\bibitem[Levant and Ma(2017)]{LevantMa2017}
+J.~Levant and J.~Ma.
+\newblock A dynamic {Nelson--Siegel} yield curve model with {Markov} switching.
+\newblock \emph{Economic Modelling}, 67:\penalty0 73--87, 2017.
+
+\bibitem[Litterman and Scheinkman(1991)]{LittermanScheinkman1991}
+R.~Litterman and J.~Scheinkman.
+\newblock Common factors affecting bond returns.
+\newblock \emph{Journal of Fixed Income}, 1\penalty0 (1):\penalty0 54--61, 1991.
+
+\bibitem[McCulloch(1971)]{McCulloch1971}
+J.~H. McCulloch.
+\newblock Measuring the term structure of interest rates.
+\newblock \emph{Journal of Business}, 44\penalty0 (1):\penalty0 19--31, 1971.
+
+\bibitem[McCulloch(1975)]{McCulloch1975}
+J.~H. McCulloch.
+\newblock The tax-adjusted yield curve.
+\newblock \emph{Journal of Finance}, 30\penalty0 (3):\penalty0 811--830, 1975.
+
+\bibitem[M{\"o}nch(2008)]{Monch2008}
+E.~M{\"o}nch.
+\newblock Forecasting the yield curve in a data-rich environment: A no-arbitrage factor-augmented {VAR} approach.
+\newblock \emph{Journal of Econometrics}, 146\penalty0 (1):\penalty0 26--43, 2008.
+
+\bibitem[Nelson and Siegel(1987)]{NelsonSiegel1987}
+C.~R. Nelson and A.~F. Siegel.
+\newblock Parsimonious modeling of yield curves.
+\newblock \emph{Journal of Business}, 60\penalty0 (4):\penalty0 473--489, 1987.
+
+\bibitem[Oi et~al.(2026)Oi, Shiratsuka, and Yoneyama]{OiShiratsukaYoneyama2026}
+H.~Oi, S.~Shiratsuka, and S.~Yoneyama.
+\newblock Revisiting shadow short-term interest rate models: Evidence from the ultra-low interest rate environment in {Japan}.
+\newblock IMES Discussion Paper 2026-E-6, Institute for Monetary and Economic Studies, Bank of Japan, 2026.
+
+\bibitem[Opschoor and van~der Wel(2025)]{OpschoorVanderWel2025}
+D.~Opschoor and M.~van~der Wel.
+\newblock A smooth shadow-rate dynamic {Nelson--Siegel} model for yields at the zero lower bound.
+\newblock \emph{Journal of Business \& Economic Statistics}, 43\penalty0 (2):\penalty0 298--311, 2025.
+
+\bibitem[Richman and Scognamiglio(2024)]{RichmanScognamiglio2024}
+R.~Richman and S.~Scognamiglio.
+\newblock Multiple yield curve modeling and forecasting using deep learning.
+\newblock \emph{ASTIN Bulletin}, 54\penalty0 (3):\penalty0 463--494, 2024.
+
+\bibitem[Shiratsuka(2025{\natexlab{a}})]{Shiratsuka2025}
+S.~Shiratsuka.
+\newblock Monetary policy effectiveness under the ultra-low interest rate environment: Evidence from yield curve dynamics in {Japan}.
+\newblock \emph{Oxford Bulletin of Economics and Statistics}, 87\penalty0 (1):\penalty0 98--121, 2025{\natexlab{a}}.
+
+\bibitem[Shiratsuka(2025{\natexlab{b}})]{Shiratsuka2025YCC}
+S.~Shiratsuka.
+\newblock What did the {Bank of Japan} do under the yield curve control policy?
+\newblock \emph{Journal of the Japanese and International Economies}, 76:\penalty0 101352, 2025{\natexlab{b}}.
+
+\bibitem[Svensson(1994)]{Svensson1994}
+L.~E.~O. Svensson.
+\newblock Estimating and interpreting forward interest rates: Sweden 1992--1994.
+\newblock NBER Working Paper 4871, National Bureau of Economic Research, 1994.
+
+\bibitem[Vasicek(1977)]{Vasicek1977}
+O.~Vasicek.
+\newblock An equilibrium characterization of the term structure.
+\newblock \emph{Journal of Financial Economics}, 5\penalty0 (2):\penalty0 177--188, 1977.
+
+\bibitem[Vasicek and Fong(1982)]{VasicekFong1982}
+O.~A. Vasicek and H.~G. Fong.
+\newblock Term structure modeling using exponential splines.
+\newblock \emph{Journal of Finance}, 37\penalty0 (2):\penalty0 339--348, 1982.
+
+\bibitem[Wu and Xia(2016)]{WuXia2016}
+J.~C. Wu and F.~D. Xia.
+\newblock Measuring the macroeconomic impact of monetary policy at the zero lower bound.
+\newblock \emph{Journal of Money, Credit and Banking}, 48\penalty0 (2--3):\penalty0 253--291, 2016.
+
+\bibitem[Yu and Zivot(2011)]{YuZivot2011}
+W.-C. Yu and E.~Zivot.
+\newblock Forecasting the term structures of {Treasury} and corporate yields using dynamic {Nelson--Siegel} models.
+\newblock \emph{International Journal of Forecasting}, 27\penalty0 (2):\penalty0 579--591, 2011.
+
+\bibitem[{関根篤史}(2021)]{Sekine2021}
+{関根篤史}.
+\newblock 日次イールドデータを用いた{Nelson-Siegel}モデルの推計.
+\newblock \emph{フィナンシャル・レビュー}, 146:\penalty0 95--109, 2021.
+\newblock 財務省財務総合政策研究所.
+
+\bibitem[{菊池健太郎}(2019)]{Kikuchi2019}
+{菊池健太郎}.
+\newblock 超低金利環境における日本国債のゼロクーポン金利推定.
+\newblock CRR Discussion Paper J-71, 滋賀大学経済学部附属リスク研究センター, 2019.
+
+\bibitem[{菊池健太郎・新谷幸平}(2012)]{KikuchiShintani2012}
+{菊池健太郎・新谷幸平}.
+\newblock 本邦国債価格データを用いたゼロ・クーポン・イールドカーブ推定手法の比較分析.
+\newblock \emph{金融研究}, 31\penalty0 (3):\penalty0 35--85, 2012.
+
+\bibitem[{財務省}(2026)]{MOFJGBRate}
+{財務省}.
+\newblock 主要年限毎の金利算出方法（概要）.
+\newblock \url{https://www.mof.go.jp/jgbs/reference/interest_rate/outline.pdf}, 2026.
+\newblock 2026年11月閲覧.
+
+\bibitem[{三宅裕樹・服部孝洋}(2016)]{MiyakeHattori2016}
+{三宅裕樹・服部孝洋}.
+\newblock イールド・カーブ推定の動向---日本における国債・準ソブリン債を中心に---.
+\newblock \emph{ファイナンス（財務省広報誌）}, 52\penalty0 (8):\penalty0 65--71, 2016.
+
+\bibitem[{川崎能典・安道知寛}(2002)]{KawasakiAndo2002}
+{川崎能典・安道知寛}.
+\newblock 正則化非線形回帰モデルによるイールドカーブの推定.
+\newblock \emph{統計数理}, 50\penalty0 (2):\penalty0 149--164, 2002.
+
+\bibitem[{藤井眞理子・高岡慎}(2008)]{FujiiTakaoka2008}
+{藤井眞理子・高岡慎}.
+\newblock 金利の期間構造とマクロ経済：{Nelson-Siegel}モデルを用いた実証分析.
+\newblock \emph{FSAリサーチ・レビュー}, 4, 2008.
+\newblock 金融庁金融研究研修センター.
+
+\bibitem[{服部孝洋}(2019)]{Hattori2019}
+{服部孝洋}.
+\newblock イールドカーブ（金利の期間構造）の決定要因について---日本国債を中心とした学術論文のサーベイ---.
+\newblock \emph{ファイナンス（財務省広報誌）}, 2019.
+\newblock 2019年10月号.
+
+\bibitem[{服部孝洋}(2023)]{Hattori2023book}
+{服部孝洋}.
+\newblock \emph{日本国債入門}.
+\newblock 金融財政事情研究会, 2023.
+
+\end{thebibliography}

@@ -1,0 +1,418 @@
+% ============================================================
+\section{本文で省略した詳細}\label[appendix]{sec:appendix}
+% ============================================================
+
+本文で結果と直観だけを書いたところについて，計算や定理の主張，前提を補っておく．
+どの節から読んでもわかるようにしてある．
+証明が長くなるもの（\cref{app:consistency}など）は原典にまかせ，主張と証明の筋道，どこでどの仮定が効いているかを示すにとどめた．
+
+% ------------------------------------------------------------
+\subsection{2階線形微分方程式とNSフォワードカーブ}\label[subappendix]{app:ode}
+
+フォワードレート $f(m)$ が，定数 $a,b\neq0,c$ を係数とする2階線形常微分方程式
+\begin{equation}
+  f''(m) + a f'(m) + b f(m) = c
+  \label{eq:app-ode}
+\end{equation}
+を満たすとする．
+定数の特解 $\beta_0=c/b$ をとると，一般解は $\beta_0$ に斉次方程式の一般解を加えたものになる．
+斉次方程式の解は特性方程式 $\rho^2+a\rho+b=0$ の根 $\rho_1,\rho_2$ によって次のように分類される．
+\begin{enumerate}
+  \item 異なる2つの実根：$f(m)=\beta_0+\beta_1 e^{\rho_1 m}+\beta_2 e^{\rho_2 m}$
+  \item 重根 $\rho_1=\rho_2=\rho$：$f(m)=\beta_0+(\beta_1+\gamma m)e^{\rho m}$
+  \item 複素根 $\rho=\alpha\pm i\omega$：$f(m)=\beta_0+e^{\alpha m}(\beta_1\cos\omega m+\beta_2\sin\omega m)$
+\end{enumerate}
+$m\to\infty$ で $f(m)$ が有限の値 $\beta_0$ に収束するには，根の実部が負でなければならない．
+異なる実根の場合に $\rho_i=-1/\tau_i$（$\tau_i>0$）と書けば\eqref{eq:ns-distinct}に，重根の場合に $\rho=-1/\tau$，$\gamma=\beta_2/\tau$ と書けば\eqref{eq:ns-forward}になる．
+複素根の場合は減衰振動する解になり，フォワードカーブが満期について波打つという不自然な形になるので使わない．
+
+\begin{proposition}[重根の解は異なる根の解の極限]\label[proposition]{prop:double-root}
+$\rho_1$ を固定し，$\rho_2\to\rho_1$ とする．
+係数 $\beta_1,\beta_2$ を $\beta_1+\beta_2=\delta$，$\beta_2(\rho_2-\rho_1)=\gamma$ が一定となるように動かすと，
+\[
+  \beta_1 e^{\rho_1 m}+\beta_2 e^{\rho_2 m}\ \longrightarrow\ (\delta+\gamma m)\,e^{\rho_1 m}
+\]
+が各 $m$ について成り立つ．
+\end{proposition}
+
+\begin{proof}
+\[
+  \beta_1 e^{\rho_1 m}+\beta_2 e^{\rho_2 m}
+  = (\beta_1+\beta_2)e^{\rho_1 m} + \beta_2(\rho_2-\rho_1)\,\frac{e^{\rho_2 m}-e^{\rho_1 m}}{\rho_2-\rho_1}
+\]
+と変形すると，右辺第2項の分数は $\rho_2\to\rho_1$ で $\frac{\partial}{\partial\rho}e^{\rho m}\big|_{\rho=\rho_1}=m e^{\rho_1 m}$ に収束する．
+\end{proof}
+
+\Cref{prop:double-root}から，重根の解は異なる根の解のちょうど境目にあることがわかる．
+極限をとるとき $\beta_1,\beta_2$ がそれぞれ発散する（$\beta_2=\gamma/(\rho_2-\rho_1)\to\pm\infty$）ことにも注意したい．
+$\tau_1\approx\tau_2$ のとき\eqref{eq:ns-distinct}の係数がうまく決まらないという\citet{NelsonSiegel1987}の経験（\cref{sec:ns}）も，NSSの識別の問題（\cref{app:identification}）も，根は同じである．
+
+\begin{remark}
+\eqref{eq:app-ode}は，期待仮説のもとで短期金利が微分方程式に従うなら，という動機づけにすぎない．
+将来の短期金利の期待を決める確率モデルもタームプレミアムも考えていないので，NSモデルを経済理論から導いたことにはならない．
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection{スポットレートの導出と極限}\label[subappendix]{app:integral}
+
+\eqref{eq:spot-forward}に\eqref{eq:ns-forward}を代入する．
+$x=m/\tau$ とおくと，各項の積分は
+\begin{align*}
+  \int_0^m \beta_0\,du &= \beta_0 m,\\
+  \int_0^m \beta_1 e^{-u/\tau}\,du &= \beta_1\tau\bigl(1-e^{-x}\bigr),\\
+  \int_0^m \beta_2 \frac{u}{\tau}e^{-u/\tau}\,du &= \beta_2\tau\int_0^{x} v e^{-v}\,dv
+  = \beta_2\tau\bigl(1-e^{-x}-xe^{-x}\bigr)
+\end{align*}
+となる（最後の式は $v=u/\tau$ と置換し，部分積分 $\int_0^x ve^{-v}dv=\bigl[-ve^{-v}\bigr]_0^x+\int_0^x e^{-v}dv$ を用いた）．
+これらを $m=\tau x$ で割れば
+\[
+  y(m) = \beta_0 + \beta_1\frac{1-e^{-x}}{x} + \beta_2\left(\frac{1-e^{-x}}{x}-e^{-x}\right)
+       = \beta_0 + (\beta_1+\beta_2)\frac{1-e^{-x}}{x} - \beta_2 e^{-x}
+\]
+を得る．
+1つ目の等号の形で $\beta_0\mapsto\beta_1$，$\beta_1\mapsto\beta_2$，$\beta_2\mapsto\beta_3$，$1/\tau\mapsto\lambda$ と読み替えたものが\eqref{eq:dl}，2つ目の等号の形が\eqref{eq:ns-yield}である．
+
+\paragraph{$m=0$ での振る舞い}
+$h_2(x)=\frac{1-e^{-x}}{x}$ は，べき級数
+\[
+  h_2(x) = \sum_{k=0}^{\infty}\frac{(-x)^k}{(k+1)!} = 1-\frac{x}{2}+\frac{x^2}{6}-\cdots
+\]
+により $x=0$ を含む実数全体に解析的に延長でき，$h_2(0)=1$ である．
+よって $y(m)$ は $m=0$ まで滑らかにつながり，$y(0)=\beta_0+\beta_1=f(0)$ となる．
+満期ゼロのスポットレートは瞬間フォワードレートに等しいという一般的な関係（\eqref{eq:spot-forward}の第2式で $m=0$ とおいたもの）と合っている．
+$x$ がとても小さいとき $(1-e^{-x})/x$ をそのまま計算すると桁落ちするので，上の級数か \texttt{expm1} 関数を使うとよい（\cref{app:code}）．
+
+\paragraph{$m\to\infty$ での振る舞い}
+$h_2(x)\le 1/x$ かつ $e^{-x}\to0$ より，$y(m)-\beta_0=O(1/m)$ である．
+フォワードレートのほうは $f(m)-\beta_0=O(me^{-m/\tau})$ と指数的に速く収束する．
+スポットレートの収束が遅いのは，それがフォワードレートの平均（\eqref{eq:spot-forward}）で，短期側のフォワードレートの影響が $1/m$ の重みでいつまでも残るからである．
+
+\paragraph{割引関数}
+$P(m)=\exp(-m\,y(m))$ について，$P(0)=1$ である．
+また $m\,y(m)=\beta_0 m+O(1)$ なので，$\beta_0>0$ なら $m\to\infty$ で $P(m)\to0$ となり，割引関数として自然である．
+$\beta_0\le0$ だとこれが成り立たないので，長期金利を正に制約する（\cref{app:identification}）のはこの点からもうなずける．
+
+% ------------------------------------------------------------
+\subsection{因子負荷の性質}\label[subappendix]{app:loadings}
+
+$x=\lambda\tau>0$ とし，傾き負荷と曲率負荷を
+\[
+  h_2(x)=\frac{1-e^{-x}}{x},\qquad h_3(x)=h_2(x)-e^{-x}
+\]
+と書く．
+
+\begin{proposition}[傾き負荷]\label[proposition]{prop:slope}
+$h_2$ は $(0,\infty)$ 上で狭義単調減少であり，$h_2(0^+)=1$，$h_2(\infty)=0$ を満たす．
+\end{proposition}
+
+\begin{proof}
+微分すると
+\[
+  h_2'(x) = \frac{xe^{-x}-(1-e^{-x})}{x^2} = \frac{e^{-x}\bigl(1+x-e^{x}\bigr)}{x^2}.
+\]
+$x>0$ では $e^x>1+x$ なので $h_2'(x)<0$．極限は\cref{app:integral}で示した．
+\end{proof}
+
+\begin{proposition}[曲率負荷]\label[proposition]{prop:curvature}
+$h_3$ は $(0,\infty)$ 上で正であり，$h_3(0^+)=h_3(\infty)=0$ を満たす．
+さらに，$h_3$ はただ1つの最大点 $x^*>0$ を持ち，$x^*$ は方程式
+\begin{equation}
+  e^{x} = 1+x+x^2
+  \label{eq:app-curv-foc}
+\end{equation}
+の唯一の正の解である．数値的には $x^*\approx1.7933$，$h_3(x^*)\approx0.2984$ である．
+\end{proposition}
+
+\begin{proof}
+$h_3(x)>0$ は $\frac{1-e^{-x}}{x}>e^{-x}$，すなわち $e^x-1>x$ と同値なので成り立つ．
+端点での値は $h_2(0^+)=1$，$e^{-0}=1$ および $x\to\infty$ の極限から明らか．
+微分すると
+\[
+  h_3'(x) = h_2'(x)+e^{-x} = \frac{e^{-x}\bigl(1+x+x^2-e^{x}\bigr)}{x^2}
+\]
+なので，$h_3'$ の符号は $\varphi(x)=1+x+x^2-e^{x}$ の符号に一致する．
+$\varphi(0)=0$，$\varphi'(x)=1+2x-e^x$，$\varphi''(x)=2-e^x$ である．
+$\varphi''$ は $x<\log2$ で正，$x>\log2$ で負なので，$\varphi'$ は $(0,\log 2)$ で増加し $(\log2,\infty)$ で減少する．
+$\varphi'(0)=0$ と $\varphi'(x)\to-\infty$ より，$\varphi'$ は $(0,\infty)$ でちょうど1回符号を正から負に変える．
+したがって $\varphi$ は $\varphi(0)=0$ から増加したのち減少して $-\infty$ に向かうので，$(0,\infty)$ にただ1つの零点 $x^*$ を持ち，その前後で正から負に変わる．
+これは $h_3$ が $(0,x^*)$ で増加し $(x^*,\infty)$ で減少することを意味する．
+\end{proof}
+
+\paragraph{$\lambda=0.0609$ の意味}
+曲率負荷が満期 $\tau^*$ で最大となるのは $\lambda\tau^*=x^*$ のときなので，$\lambda=x^*/\tau^*$ である．
+満期を月で測って $\tau^*=30$ とすると $\lambda\approx0.0598$ になる．
+逆に\citet{DieboldLi2006}の $\lambda=0.0609$ だと，最大点は $\tau^*=x^*/0.0609\approx29.4$ ヶ月である．
+\citet{DieboldLi2006}は，曲率負荷の山として2年か3年がよく使われるのでその間の30ヶ月を選び，30ヶ月ちょうどで最大になる値として $\lambda=0.0609$ を使ったと書いている．
+上の計算では30ヶ月に対応するのは $0.0598$ なので，厳密には少しずれている．
+とはいえ，どちらも約30ヶ月（2.5年）で，実際に使ううえでは差はない．
+
+\paragraph{多重共線性との関係}
+データのある満期 $\tau_1<\dots<\tau_N$ を固定して，$\lambda$ を動かしたときの因子負荷の様子を見る．
+$\lambda\to\infty$（どの $x_i=\lambda\tau_i$ も大きい）では $h_2(x)\approx1/x$，$h_3(x)\approx1/x$ となり，傾き負荷と曲率負荷のベクトルはほとんど同じになる．
+$\lambda\to0$（どの $x_i$ も小さい）では $h_2(x)\approx1-x/2$，$h_3(x)\approx x/2$ なので $h_2\approx 1-h_3$ となり，傾き負荷が水準負荷と曲率負荷の組み合わせでほぼ書けてしまう．
+どちらの場合も回帰行列 $H(\lambda)=[\bm 1,\ \bm h_2,\ \bm h_3]$ の列がほとんど線形従属になり，$\bm\beta$ の推定値の分散がとても大きくなる．
+\cref{sec:estimation}で述べた多重共線性を数式で見るとこうなる．
+
+% ------------------------------------------------------------
+\subsection{推計の目的関数：価格誤差と利回り誤差}\label[subappendix]{app:objective}
+
+利付債 $i$（$i=1,\dots,n$）の市場価格を $P_i$，モデルの理論価格を
+\[
+  \hat P_i(\bm\theta)=\sum_{k} c_{ik}\exp\bigl(-m_{ik}\,y(m_{ik};\bm\theta)\bigr)
+\]
+とする．ここで $\bm\theta$ はNS/NSSのパラメータである．
+また，価格 $P_i$ に対応する利付債の利回りを $y_i$，理論価格 $\hat P_i$ に対応する利回りを $\hat y_i$ とし，修正デュレーションを $D_i$ とする．
+
+価格を利回りの関数とみて一次のテイラー展開をすると，修正デュレーションの定義 $D_i=-\frac{1}{P_i}\frac{\partial P_i}{\partial y_i}$ より
+\[
+  P_i-\hat P_i \approx -D_i P_i\,(y_i-\hat y_i)
+\]
+が成り立つ．したがって
+\[
+  \sum_i w_i\bigl(P_i-\hat P_i\bigr)^2 \approx \sum_i w_i D_i^2P_i^2\,(y_i-\hat y_i)^2
+\]
+となる．
+重みを $w_i=1/(D_iP_i)^2$ にして価格誤差を最小化すれば，だいたい利回り誤差を（重みなしで）最小化していることになる．
+逆に価格誤差を重みなしで最小化すると，$D_i$ の大きい長期債の利回り誤差に大きな重みがかかることもこの式から読み取れる．
+実務で価格誤差をデュレーションで調整した重みで最小化することが多いのはこのためである\citep{BIS2005}．
+ただし一次の近似なので，利回り誤差が大きいときや，凸性（コンベクシティ）の大きい超長期債では精度が落ちる．
+
+% ------------------------------------------------------------
+\subsection{識別性とパラメータ制約}\label[subappendix]{app:identification}
+
+\paragraph{集中化（プロファイル）最小二乗法}
+満期 $\tau_1,\dots,\tau_N$ のゼロクーポン利回り $\bm y=(y(\tau_1),\dots,y(\tau_N))^\top$ にNSを当てはめる場合，
+\[
+  \bm y = H(\lambda)\bm\beta+\bm\varepsilon,\qquad H(\lambda)=\bigl[\bm 1,\ \bm h_2(\lambda),\ \bm h_3(\lambda)\bigr]
+\]
+と書ける．$\lambda$ を固定すれば，$H(\lambda)$ が列フルランクである限り
+\[
+  \hat{\bm\beta}(\lambda) = \bigl(H(\lambda)^\top H(\lambda)\bigr)^{-1}H(\lambda)^\top\bm y
+\]
+と一意に解ける．これを残差平方和に代入すると，$\lambda$ だけの関数
+\[
+  S(\lambda) = \bm y^\top\bigl(I-\Pi(\lambda)\bigr)\bm y,\qquad \Pi(\lambda)=H(\lambda)\bigl(H(\lambda)^\top H(\lambda)\bigr)^{-1}H(\lambda)^\top
+\]
+が得られる（$\Pi(\lambda)$ は $H(\lambda)$ の列空間への射影行列）．
+もとの4次元の最適化は，この1次元の関数 $S(\lambda)$ の最小化に置き換えられる．
+\citet{NelsonSiegel1987}のグリッドサーチは，この $S(\lambda)$ をいくつもの $\lambda$ で計算して最小のものを選ぶ方法にほかならない．
+1次元なので，細かく刻めば大域的な最小値を見落としにくく，非線形最適化の初期値にも使える．
+
+\paragraph{条件数}
+$H(\lambda)^\top H(\lambda)$ の条件数（最大固有値と最小固有値の比）は，\cref{app:loadings}で見たように $\lambda\to0$ や $\lambda\to\infty$ で発散する．
+条件数が大きいと，$\bm y$ がわずかに変わっただけで $\hat{\bm\beta}$ が大きく動く．
+\citet{AnnaertEtAl2013}のリッジ回帰は，$\hat{\bm\beta}_{\text{ridge}}(\lambda)=(H^\top H+kI)^{-1}H^\top\bm y$（$k>0$）とすることでこれを抑える．
+
+\paragraph{NSSの非識別性}
+\eqref{eq:nss}で $\tau_1=\tau_2$ とすると，第3項と第4項の因子負荷は完全に一致し，回帰行列はランク落ちする．
+このとき決まるのは $\beta_2+\beta_3$ だけである．
+$\tau_1\neq\tau_2$ でも両者が近いと，\cref{prop:double-root}と同じように，$\beta_2$ と $\beta_3$ が符号の逆な大きな値をとるのに当てはまりはほとんど変わらない，ということが起きる．
+実務では，$\tau_1$ と $\tau_2$ の動ける範囲を分けておく（たとえば一方は短め，もう一方は長めに限る）ことで，これをやわらげることがある．
+
+\paragraph{パラメータ制約}
+よく使われる制約は，超長期金利が正であること（$\beta_0>0$），瞬間的な短期金利が正であること（$\beta_0+\beta_1>0$），因子負荷が減衰すること（$\tau>0$，NSSでは $\tau_1,\tau_2>0$）である\citep{GilliGrosseSchumann2010}．
+1つ目は，\cref{app:integral}で見たように $P(m)\to0$ となるための条件でもある．
+マイナス金利のもとでは2つ目は外さなければならない．
+
+% ------------------------------------------------------------
+\subsection{状態空間表現とカルマンフィルタ}\label[subappendix]{app:statespace}
+
+\eqref{eq:ss-obs}--\eqref{eq:ss-state}の状態空間モデルを考える．
+パラメータは $\bm\psi=(\lambda,\bm\mu,A,H,Q)$ である．
+\citet{DRA2006}では，$H$ を対角行列（満期ごとの測定誤差は無相関），$Q$ を一般の正定値行列としている．
+このとき推定するパラメータは，$\lambda$ が1つ，$\bm\mu$ が3つ，$A$ が9つ，$H$ が $N$ 個，$Q$ が6つで，合わせて $19+N$ 個になる．
+
+\paragraph{カルマンフィルタ}
+時点 $t-1$ までの情報で条件付けた $\bm f_{t-1}$ の平均と分散を $\bm f_{t-1|t-1}$，$P_{t-1|t-1}$ とすると，カルマンフィルタは次の再帰式で与えられる．
+\begin{align*}
+  &\text{予測：} & \bm f_{t|t-1} &= \bm\mu + A(\bm f_{t-1|t-1}-\bm\mu), & P_{t|t-1} &= AP_{t-1|t-1}A^\top + Q,\\
+  &\text{予測誤差：} & \bm v_t &= \bm y_t-\Lambda\bm f_{t|t-1}, & F_t &= \Lambda P_{t|t-1}\Lambda^\top + H,\\
+  &\text{更新：} & \bm f_{t|t} &= \bm f_{t|t-1} + K_t\bm v_t, & P_{t|t} &= P_{t|t-1}-K_t\Lambda P_{t|t-1},
+\end{align*}
+ここで $K_t=P_{t|t-1}\Lambda^\top F_t^{-1}$ はカルマンゲインである．
+初期値には，状態方程式が定常（$A$ の固有値の絶対値がすべて1未満）なら無条件平均 $\bm\mu$ と無条件分散を用いる．
+
+\paragraph{尤度}
+ガウス性の仮定の下で，対数尤度は予測誤差分解により
+\[
+  \log L(\bm\psi) = -\frac{1}{2}\sum_{t=1}^{T}\Bigl(N\log 2\pi + \log\det F_t + \bm v_t^\top F_t^{-1}\bm v_t\Bigr)
+\]
+と計算できる．これを数値的に最大化して $\bm\psi$ を推定する．
+パラメータが多いので，2段階推計の結果を初期値にすると楽である．
+
+\paragraph{2段階推計の問題点}
+2段階推計では，1段階目で推定した $\hat{\bm f}_t$ を2段階目では真の値のように扱う．
+実際には $\hat{\bm f}_t$ にも推定誤差があるので，2段階目のAR/VARの係数の標準誤差は小さく出すぎ，係数そのものも偏ることがある（生成回帰量の問題）．
+1段階の状態空間推計なら，因子の不確かさは尤度の中で自然に考慮される．
+\citet{DRA2006}は両方の結果を比べている．
+
+\paragraph{イールド・マクロモデル}
+マクロ変数 $\bm x_t$（稼働率・政策金利・インフレ率）を加える場合は，状態ベクトルを $(\bm f_t^\top,\bm x_t^\top)^\top$ に拡張し，$\bm x_t$ は誤差なしで観測されるとして観測方程式を
+\[
+  \begin{pmatrix}\bm y_t\\ \bm x_t\end{pmatrix}
+  =\begin{pmatrix}\Lambda(\lambda) & O\\ O & I\end{pmatrix}
+   \begin{pmatrix}\bm f_t\\ \bm x_t\end{pmatrix}
+  +\begin{pmatrix}\bm\varepsilon_t\\ \bm 0\end{pmatrix}
+\]
+とする．状態方程式は6変数のVAR(1)になり，係数行列の非対角ブロックがイールドとマクロの相互作用を表す．
+
+% ------------------------------------------------------------
+\subsection{HJMドリフト条件と整合性}\label[subappendix]{app:consistency}
+
+\paragraph{HJMモデル}
+時点 $t$ における残存期間 $x$ のフォワードレートを $r_t(x)$ と書く（残存期間でパラメータ化する，いわゆるMusielaパラメータ化）．
+$d$ 次元ブラウン運動 $W$ で駆動されるHJMモデルでは，リスク中立測度の下で
+\begin{equation}
+  dr_t(x) = \Bigl(\partial_x r_t(x)+\sigma_t(x)^\top\!\int_0^x\sigma_t(u)\,du\Bigr)dt+\sigma_t(x)^\top dW_t
+  \label{eq:hjm}
+\end{equation}
+となることが無裁定の条件（\textbf{HJMドリフト条件}）である\citep{HJM1992}．
+ボラティリティ $\sigma_t(x)$ を決めれば，ドリフトは自動的に決まる．
+右辺の $\partial_x r_t(x)$ は，時間がたつにつれて残存期間が短くなることから出てくる項である．
+
+\paragraph{整合性}
+パラメータ $\bm z\in\mathcal Z\subset\mathbb R^p$ で添字付けられた曲線族 $\mathcal G=\{G(\cdot;\bm z):\bm z\in\mathcal Z\}$ を考える．NS族なら $\bm z=(\beta_0,\beta_1,\beta_2,\tau)$，$G$ は\eqref{eq:ns-forward}である．
+
+\begin{definition}[\citealp{BjorkChristensen1999}]
+金利モデル\eqref{eq:hjm}と曲線族 $\mathcal G$ が\textbf{整合的}であるとは，初期フォワードカーブ $r_0$ が $\mathcal G$ に属するならば，すべての $t\ge0$ について $r_t$ が（ほとんど確実に）$\mathcal G$ に属することをいう．
+\end{definition}
+
+整合的なら，$\mathcal Z$ に値をとる確率過程 $\bm Z_t$ があって $r_t=G(\cdot;\bm Z_t)$ と書ける．
+したがって，NSのパラメータを確率過程として動かすモデル（DNS）が無裁定になりうるかどうかは，NS族と整合的なHJMモデルがあるかどうかと同じ問題になる．
+
+\paragraph{整合性の条件（直観）}
+$r_t=G(\cdot;\bm Z_t)$ に伊藤の公式を使うと，$dr_t$ のドリフトも拡散項も，$G$ の $\bm z$ についての偏導関数 $\partial_{z_j}G$ の線形結合になる．
+一方，\eqref{eq:hjm}から $dr_t$ のドリフトは $\partial_xr_t+\sigma^\top\int\sigma$ でなければならない．
+そのため，ざっくりいえば，ボラティリティ $\sigma_t(\cdot)$ が各点で曲線族の接空間 $\mathrm{span}\{\partial_{z_1}G,\dots,\partial_{z_p}G\}$ に入り，HJMドリフト（に伊藤の補正を足したもの）も同じ接空間に入ることが必要になる．
+\citet{BjorkChristensen1999}はこれを無限次元の確率解析の言葉で厳密に定式化した．
+NS族の接空間は $\{1,\ e^{-x/\tau},\ xe^{-x/\tau},\ x^2e^{-x/\tau}\}$ で張られる（最後の項は $\tau$ での偏微分から出てくる）ので，HJMドリフトに出てくる $\sigma^\top\int\sigma$ がこの空間に入るかどうかが分かれ目になる．
+たとえば $\sigma$ が $e^{-x/\tau}$ に比例するHull--White型のボラティリティだと，$\sigma^\top\int\sigma$ に $e^{-2x/\tau}$ の項が出てきて，これはNS族の接空間には入らない．
+
+\paragraph{主な結果}
+\citet{BjorkChristensen1999}は，NS族がHo--LeeモデルともHull--Whiteモデルとも整合的でないことを示した．
+上の議論に出てくる $e^{-2x/\tau}$ のような項を足して広げた族なら，Hull--Whiteモデルと整合的にできる．
+
+\citet{Filipovic1999}はこれを確率的なボラティリティを含む場合に広げた．フォワードカーブを $F(x,z)=z_1+z_2e^{-z_4x}+z_3xe^{-z_4x}$（$z_4>0$）とし，パラメータ $Z_t=(Z^1_t,\dots,Z^4_t)$ が一般の伊藤過程（マルコフでなくてもよい）に従うとする．$Z$ が\textbf{整合的}であるとは，割引債価格 $P(t,T)=\exp\bigl(-\int_0^{T-t}F(\eta,Z_t)\,d\eta\bigr)$ を貯蓄口座で割ったものがすべての $T$ についてマルチンゲールになることをいう．このとき，整合的な $Z$ は
+  \[
+    Z^1_t=Z^1_0,\quad Z^2_t=\bigl(Z^2_0+Z^3_0t\bigr)e^{-Z^4_0t},\quad Z^3_t=Z^3_0e^{-Z^4_0t}
+  \]
+  の形に限られ，$Z^4$ は $Z^2_0=Z^3_0=0$（カーブが平坦）の場合にしか確率的に動けない（その場合も $Z^4$ はカーブに影響しない）．したがってフォワードレートは $r(t,x)=r(0,t+x)$ を満たし，すべての不確実性は初期時点で確定している．さらに，マルチンゲール測度ではなく物理測度のもとで $Z$ を考えても，同値マルチンゲール測度があり，フィルトレーションが大きすぎなければ同じ結論になる．NS族と整合的な無裁定の金利モデルで，自明でないものは存在しないということである．
+
+\paragraph{含意}
+DNSのようにNSの因子を確率過程にしたモデルは，厳密には無裁定と両立しない．
+AFNS（\cref{app:afns}）は，定数項 $-C(\tau)/\tau$ を足して曲線族そのものを少しだけ変えることで，この壁をよけている．
+
+% ------------------------------------------------------------
+\subsection{AFNSの導出の概略}\label[subappendix]{app:afns}
+
+\paragraph{設定}
+状態変数 $\bm X_t=(X_t^1,X_t^2,X_t^3)^\top$ がリスク中立測度 $Q$ の下でガウス過程
+\[
+  d\bm X_t = K^Q(\bm\theta^Q-\bm X_t)\,dt+\Sigma\,d\bm W_t^Q
+\]
+に従い，短期金利が $r_t=\rho_0+\bm\rho_1^\top\bm X_t$ で与えられるとする．
+このとき割引債の価格は $P_t(\tau)=\exp\bigl(B(\tau)^\top\bm X_t+A(\tau)\bigr)$ の形をとり，$A,B$ は次の常微分方程式（リッカチ方程式の特殊な場合）を満たす（例えば\citealp{DaiSingleton2000}）．
+\begin{align}
+  B'(\tau) &= -\bm\rho_1-(K^Q)^\top B(\tau), & B(0)&=\bm 0, \label{eq:app-B}\\
+  A'(\tau) &= -\rho_0 + B(\tau)^\top K^Q\bm\theta^Q + \frac12 B(\tau)^\top\Sigma\Sigma^\top B(\tau), & A(0)&=0. \label{eq:app-A}
+\end{align}
+
+\paragraph{AFNSの制約}
+\citet{CDR2011}は，次の制約を課した．
+\[
+  \rho_0=0,\qquad \bm\rho_1=\begin{pmatrix}1\\1\\0\end{pmatrix},\qquad
+  K^Q=\begin{pmatrix}0&0&0\\0&\lambda&-\lambda\\0&0&\lambda\end{pmatrix},\qquad \bm\theta^Q=\bm 0.
+\]
+短期金利は $r_t=X_t^1+X_t^2$ で，NSで $y(0)=\beta_1+\beta_2$ だったことに対応している．
+
+\paragraph{$B$ の計算}
+$(K^Q)^\top=\begin{pmatrix}0&0&0\\0&\lambda&0\\0&-\lambda&\lambda\end{pmatrix}$ なので，\eqref{eq:app-B}は成分ごとに
+\[
+  B_1'=-1,\qquad B_2'=-1-\lambda B_2,\qquad B_3'=\lambda B_2-\lambda B_3
+\]
+となる．初期条件 $B(0)=\bm0$ の下でこれを順に解くと
+\[
+  B_1(\tau)=-\tau,\qquad
+  B_2(\tau)=-\frac{1-e^{-\lambda\tau}}{\lambda},\qquad
+  B_3(\tau)=\tau e^{-\lambda\tau}-\frac{1-e^{-\lambda\tau}}{\lambda}
+\]
+を得る（$B_3$ については，右辺を代入して $B_3'=-\lambda\tau e^{-\lambda\tau}$ となることが確かめられる）．
+利回りは $y_t(\tau)=-\frac{\log P_t(\tau)}{\tau}=-\frac{B(\tau)^\top\bm X_t}{\tau}-\frac{A(\tau)}{\tau}$ なので，
+\[
+  -\frac{B_1}{\tau}=1,\qquad -\frac{B_2}{\tau}=\frac{1-e^{-\lambda\tau}}{\lambda\tau},\qquad
+  -\frac{B_3}{\tau}=\frac{1-e^{-\lambda\tau}}{\lambda\tau}-e^{-\lambda\tau}
+\]
+となり，因子負荷はNSの\eqref{eq:dl}とぴったり同じになる．
+
+\paragraph{yield-adjustment term}
+$\rho_0=0$，$\bm\theta^Q=\bm0$ のとき，\eqref{eq:app-A}は
+\[
+  A(\tau)=\frac12\int_0^\tau B(s)^\top\Sigma\Sigma^\top B(s)\,ds \ \ge\ 0
+\]
+となる．\eqref{eq:afns}の $C(\tau)$ はこの $A(\tau)$ で，利回りへの寄与 $-A(\tau)/\tau$ は0以下である．
+$B(s)$ の第1成分が $-s$ なので $A(\tau)$ は $\tau$ の3乗のオーダーで増え，$-A(\tau)/\tau$ の大きさは長期ほど大きくなる．
+長期債の価格が利回りについて凸であること（凸性の効果）から生まれる項である．
+$\Sigma$ の成分を使った具体的な式は\citet{CDR2011}にある．
+
+\paragraph{実証上の含意}
+物理測度 $P$ のもとでの $\bm X_t$ の動き（平均回帰行列や平均）は，リスクの市場価格を通じて自由に決められる．
+そのため，DNSと同じようにVARで因子を予測できる．
+$\bm\theta^Q=\bm0$ は識別のための正規化である．
+DNSとAFNSの違いは定数項 $-A(\tau)/\tau$ だけで，この項は $\Sigma$ を通じて因子のボラティリティとつながっている．
+
+% ------------------------------------------------------------
+\subsection{シャドーレートNSの概略}\label[subappendix]{app:shadow}
+
+\paragraph{Blackの考え方}
+\citet{Black1995}は，名目金利がマイナスにならないのは，投資家がいつでも金利ゼロの現金を持てるからだと考えた．
+観測される短期金利 $r_t$ とシャドーレート $s_t$ の関係
+\[
+  r_t=\max(s_t,0)=s_t+\max(-s_t,0)
+\]
+を見ると，観測される金利はシャドーレートと行使価格ゼロのオプションの和になっている．
+そのため，ゼロ金利制約のもとでの債券価格は，シャドーレートで計算した価格にオプションの価値を反映させたものになる．
+
+\paragraph{Krippnerの近似}
+$s_t$ が（AFNSのような）ガウス型のモデルに従うとし，シャドーレートのモデルから計算されるフォワードレートを $f^s_t(\tau)$ とする．
+\citet{Krippner2012,Krippner2013,Krippner2015}は，ゼロ下限の下でのフォワードレートを
+\[
+  f_t(\tau)\approx f^s_t(\tau)\,\Phi\!\left(\frac{f^s_t(\tau)}{\omega(\tau)}\right)+\omega(\tau)\,\phi\!\left(\frac{f^s_t(\tau)}{\omega(\tau)}\right)
+\]
+で近似する方法を提案した（式の形は\citet{ChristensenRudebusch2015}のまとめ方にならった）．
+$\Phi,\phi$ は標準正規分布の分布関数と密度関数である．
+$\omega(\tau)$ はシャドー割引債を原資産とするオプションの価格式に出てくる条件付き分散から決まる量で，おおまかには $\tau$ 年後のシャドー短期金利の（リスク中立測度のもとでの）条件付き標準偏差にあたる．
+右辺は，平均 $f^s$，標準偏差 $\omega$ の正規確率変数 $Z$ について $E[\max(Z,0)]$ を計算した形をしている．
+$f^s$ が十分大きければ $f\approx f^s$ でゼロ下限は効かず，$f^s$ が大きくマイナスなら $f\approx0$ になる．
+
+この近似は，ゼロ下限のもとでの割引債の価格を，シャドー割引債の価格から額面を超える部分に対するコール・オプションの価値を引いたもの，とみるところから始まる．
+このオプションは本来アメリカン型で評価が難しいので，Krippnerはヨーロピアン型で近似し，その満期をごく短くした極限からフォワードレートを導いた．
+シャドーレートがガウス型のモデルに従うことが前提で，しかも導出に使う補助的な債券価格と実際の価格が一致しないので，厳密に無裁定なモデルではなく，その近似という位置づけになる\citep{ChristensenRudebusch2015}．
+もっとも，ゼロ下限から十分離れていればオプションの価値は無視でき，ふつうの無裁定モデルと同じになる．
+
+\paragraph{推定}
+観測される利回りはシャドーレートの因子の非線形関数になるので，カルマンフィルタはそのままでは使えず，拡張カルマンフィルタなどの非線形フィルタを使う．
+\citet{OpschoorVanderWel2025}は，ゼロ下限を滑らかな関数で入れることで，この計算を楽にしている．
+
+\paragraph{マイナス金利への拡張}
+マイナス金利政策のもとでは，下限はゼロではなくマイナスの値 $r_L$ になる．
+その場合は $r_t=\max(s_t,r_L)$ として，下限 $r_L$ もパラメータとして推定するといった拡張が使われている．
+
+% ------------------------------------------------------------
+\subsection{Pythonによる推計例}\label[subappendix]{app:code}
+
+\cref{sec:estimation}で紹介した3つの推計方法（$\lambda$ を固定したOLS，$\lambda$ のグリッドサーチ，非線形最小二乗）を実装した，ごく短い例を載せておく．
+データは人工的に作ったもので，満期3〜120ヶ月の9点に，真のパラメータ $(\beta_1,\beta_2,\beta_3)=(4,-2,3)$，$\lambda=0.0609$ のカーブを置き，標準偏差0.02の誤差を足している．
+実データ（FRBが公開している\citet{GSW2007}のデータや，財務省の国債金利など）で試すなら，\texttt{tau} と \texttt{y} を差し替えればよい．
+傾き負荷の計算では，\cref{app:integral}で触れた桁落ちを避けるために \texttt{expm1} を使っている．
+
+\lstinputlisting[language=Python]{code/ns_fit.py}
+
+実行結果は次のとおり．
+$\lambda$ を固定した推計では真の値に近いパラメータが出ており，グリッドサーチと非線形最小二乗はほぼ同じ答え（$\lambda\approx0.0566$）に行き着いている．
+誤差が小さいわりに $\lambda$ が真の値からかなりずれているのは，$\lambda$ と $\bm\beta$ のあいだに融通がきいてしまい，目的関数が $\lambda$ の方向に平らになっているからである（\cref{app:identification}）．
+
+\begin{lstlisting}
+fixed  : [ 4.003 -2.005  3.023] SSR = 0.00133
+grid   : [ 3.934 -1.909  3.255] lambda = 0.0566
+nonlin : [ 3.934 -1.909  3.254] lambda = 0.0566
+\end{lstlisting}

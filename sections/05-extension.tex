@@ -1,0 +1,85 @@
+% ============================================================
+\section{静学的拡張：Svenssonモデルとその仲間}\label{sec:extension}
+% ============================================================
+
+\subsection{NSモデルの限界}
+
+パラメータが少ないということは，そのぶん融通がきかないということでもある．
+\eqref{eq:dl}の曲率項ではこぶが1つしか作れないので，短期側と長期側で別々に曲がっているような形は描けない．
+満期が20年，30年まである国債市場では，1つの $\lambda$ で短期側と超長期側の両方に合わせるのは難しく，長期側の当てはまりが悪くなることがある．
+
+\subsection{Svensson（NSS）モデル}
+
+これに対するいちばん有名な手当てが\citet{Svensson1994}の拡張である．
+Svenssonは，減衰パラメータの違う2つ目の曲率項をフォワードカーブに足した．
+スポットレートで書くと（原論文に近い記号で）
+\begin{equation}
+  y(m) = \beta_0 + \beta_1\frac{1-e^{-m/\tau_1}}{m/\tau_1}
+       + \beta_2\left(\frac{1-e^{-m/\tau_1}}{m/\tau_1}-e^{-m/\tau_1}\right)
+       + \beta_3\left(\frac{1-e^{-m/\tau_2}}{m/\tau_2}-e^{-m/\tau_2}\right)
+  \label{eq:nss}
+\end{equation}
+となる．
+パラメータは6つになり，2つ目のこぶが作れるようになる．
+これをNelson--Siegel--Svensson（NSS）モデル，あるいは単にSvenssonモデルと呼ぶ．
+
+Svenssonがこの拡張を考えたのは，金融政策の分析のためだった．
+1992〜94年のスウェーデンの金利データから，市場が見込んでいる金利やインフレの先行きをフォワードレートとして読み取り，政策判断の材料にしようとしたのである．
+そのためには，フォワードカーブに十分な柔軟さと滑らかさが必要だった．
+NSSモデルはその後，FRB\citep{GSW2007}やECBをはじめ多くの中央銀行で使われるようになる（\cref{sec:practice}）．
+
+\subsection{その他の拡張}
+
+NSS以外にもいろいろな拡張がある．
+\citet{Bliss1997}は，傾きの項と曲率の項に別々の減衰パラメータを持たせた拡張NSモデルを作り，ほかの推定手法と比べている．
+\citet{BjorkChristensen1999}は，無裁定理論と矛盾しないようにNSに指数関数の項を足した曲線族を調べた（\cref{sec:noarbitrage}）．
+\citet{CDR2009}は，傾きと曲率の項を2つずつ持つ5因子の一般化NSモデルを無裁定の枠組みで組み立てた．
+\citet{DeRezendeFerreira2013}は，5因子に広げたNSを分位点自己回帰と組み合わせて予測に使っている．
+
+\subsection{柔軟性と安定性のトレードオフ}
+
+項を増やせば当てはまりは必ずよくなるが，ただではない．
+パラメータが増えるほど推計は不安定になる．
+とくにNSSでは，2つの減衰パラメータが近い値になると2つの曲率項がほとんど同じ形になってしまい，それぞれの係数が決まらなくなる（\cref{sec:estimation}，\cref{app:identification}）．
+推定値が日によって大きく跳ねるようでは，パラメータを解釈することも，時系列として分析することも難しい．
+\citet{Sekine2021}も日本のデータでNSSを推定し，2つの減衰パラメータを毎期推定するのは難しいと報告している．
+どこまで柔軟にするかは，当てはまりを重視するのか，解釈や予測を重視するのかという使い道しだいである．
+
+本稿で扱うモデルのつながりを\cref{fig:lineage}にまとめておく．
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm and 6mm,
+  box/.style={draw, rounded corners, align=center, font=\small, minimum height=9mm, inner sep=3pt},
+  arr/.style={-{Stealth}, thick}
+]
+\node[box, fill=gray!15] (ns) {NS\\\citet{NelsonSiegel1987}};
+\node[box, right=14mm of ns] (nss) {NSS\\\citet{Svensson1994}};
+\node[box, right=of nss] (gns) {一般化NS\\\citet{CDR2009}};
+\node[box, below=of ns] (dns) {DNS\\\citet{DieboldLi2006}};
+\node[box, right=14mm of dns] (ss) {状態空間DNS\\\citet{DRA2006}};
+\node[box, right=of ss] (tv) {時変・レジーム\\\cref{sec:recent}};
+\node[box, below=of dns] (afns) {AFNS\\\citet{CDR2011}};
+\node[box, right=14mm of afns] (shadow) {シャドーレートNS\\\citet{Krippner2015}};
+\node[box, right=of shadow] (nn) {ニューラルNS\\\citet{KooikerEtAl2026}};
+\draw[arr] (ns) -- node[above, font=\scriptsize]{静学的拡張} (nss);
+\draw[arr] (nss) -- (gns);
+\draw[arr] (ns) -- node[left, font=\scriptsize]{動学化} (dns);
+\draw[arr] (dns) -- (ss);
+\draw[arr] (ss) -- (tv);
+\draw[arr] (dns) -- node[left, font=\scriptsize]{無裁定化} (afns);
+\draw[arr] (afns) -- node[above, font=\scriptsize]{ZLB} (shadow);
+\draw[arr] (tv) -- (nn);
+\end{tikzpicture}
+\caption{Nelson--Siegel系モデルの系譜（概略）}
+\label{fig:lineage}
+\end{figure}
+
+\begin{guide}
+\begin{itemize}
+  \item \citet{Svensson1994}：NSSモデルの原典．金融政策の立場からフォワードレートをどう読むか
+  \item \citet{GSW2007}：NSSによる米国債イールドカーブの推定．実務上の細かい点も書かれている
+  \item \citet{DieboldRudebusch2013}：拡張NSモデルの整理
+\end{itemize}
+\end{guide}

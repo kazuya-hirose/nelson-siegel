@@ -1,0 +1,660 @@
+\documentclass[a4paper]{ltjarticle}
+
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{ascmac, bm, cases, framed, fancybox, mathrsfs, here}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true, linkcolor=red, citecolor=blue, urlcolor=orange]{hyperref}
+\usepackage{cleveref}
+
+\usepackage{tikz}
+\usetikzlibrary{intersections,calc,quotes,angles,through,shadows,patterns,positioning,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{wrapfig}
+\usepackage{booktabs}
+
+% 定理環境
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem*{definition}{定義}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{example}{例}[section]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{注意}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% cleveref の設定
+\crefname{theorem}{定理}{定理}
+\crefname{definition}{定義}{定義}
+\crefname{proposition}{命題}{命題}
+\crefname{lemma}{補題}{補題}
+\crefname{corollary}{系}{系}
+\crefname{example}{例}{例}
+\crefname{remark}{注意}{注意}
+\crefname{figure}{図}{図}
+\crefname{table}{表}{表}
+\crefname{section}{第}{第}
+\creflabelformat{section}{#2#1講#3}
+\crefname{subsection}{第}{第}
+\creflabelformat{subsection}{#2#1節#3}
+
+\usepackage[explicit]{titlesec}
+
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{3}
+
+\renewcommand{\labelenumi}{(\theenumi)}
+\renewcommand{\theenumii}{\arabic{enumii}}
+\newcommand{\relmiddle}[1]{\mathrel{}\middle#1\mathrel{}}
+
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\everymath{\displaystyle}
+
+% ------------------------------------------------------------
+% 全体像（構成案）用のマクロ：本文執筆時に削除する
+% ------------------------------------------------------------
+\newenvironment{plan}{\begin{framed}\small\noindent\textbf{【構成案】}\par}{\end{framed}}
+\newcommand{\todo}[1]{\red{[TODO: #1]}}
+
+\begin{document}
+
+\title{Nelson--Siegelモデルの変遷\\[2mm]\large ── イールドカーブの「形」を3つの数で語る ──}
+\author{廣瀬和也}
+\date{}
+\maketitle
+
+\begin{abstract}
+\citet{NelsonSiegel1987}が提案したNelson--Siegel（NS）モデルは，わずか3〜4個のパラメータでイールドカーブの典型的な形状（右上がり・右下がり・こぶ型）を表現する簡潔なモデルである．
+提案から40年近くが経った現在でも，中央銀行によるゼロクーポン・イールドカーブの公表，金利予測，マクロ・ファイナンス分析など幅広い場面で使われ続けている．
+本稿は，NSモデルの誕生前夜から，Svensson拡張，Diebold--Liによる動学化，無裁定条件との関係，推計上の実務的問題，そして実証的な推計精度までを概観するレビューである．
+自己完結した教科書ではなく，「全体の地図」を提供し，詳細は各原典や優れたサーベイ（とくに\citet{DieboldRudebusch2013}）に委ねることを目指す．
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================
+\section*{本稿の全体像（執筆用メモ）}
+\addcontentsline{toc}{section}{本稿の全体像（執筆用メモ）}
+% ============================================================
+
+\begin{plan}
+\begin{itemize}
+  \item \textbf{想定読者}：学部上級〜修士程度の統計・ファイナンスの知識がある人．確率微分方程式は「名前を聞いたことがある」程度で読めるようにし，無裁定理論の部分は結論と直観を中心に述べる．
+  \item \textbf{スタイル}：概説（レビュー）形式．各講の最後に「この講の文献ガイド」を置き，次に読むべき論文・資料を示す．導出は本文では要点のみとし，詳細な計算は付録に回す．
+  \item \textbf{分量の目安}：本文20〜30ページ程度（各講2〜4ページ）．
+  \item \textbf{付録の役割}：本文で省略した計算・定理の正確な主張・前提条件を補う（\cref{sec:appendix}）．本文からは「付録で補う点」として参照する．
+  \item \textbf{構成の流れ}：
+  \begin{enumerate}
+    \item 基礎概念（\cref{sec:intro}）
+    \item 前史：NS以前の曲線推定と金利モデル（\cref{sec:prehistory}）
+    \item NSモデルの誕生と導出（\cref{sec:ns}）
+    \item 3因子の解釈：水準・傾き・曲率（\cref{sec:interpretation}）
+    \item 静学的拡張：Svenssonモデルなど（\cref{sec:extension}）
+    \item 動学化：Dynamic Nelson--Siegel（\cref{sec:dns}）
+    \item 無裁定条件との緊張関係とAFNS（\cref{sec:noarbitrage}）
+    \item 推計方法と数値的な落とし穴（\cref{sec:estimation}）
+    \item 推計精度と予測力：実証研究のまとめ（\cref{sec:accuracy}）
+    \item 実務での利用（\cref{sec:practice}）
+    \item 近年の展開：シャドーレート，時変・レジーム，データリッチ，機械学習，日本国債（\cref{sec:recent}）
+    \item まとめと文献ガイド（\cref{sec:conclusion}）
+  \end{enumerate}
+  \item \textbf{図表の予定}：年表（\cref{tab:timeline}），因子負荷の図（\cref{fig:loadings}），NS/NSSのフィット例，モデル系譜図，推計精度比較表．実データの図はPython等で作成し \texttt{fig/} に置く．
+\end{itemize}
+\end{plan}
+
+\begin{table}[H]
+\centering
+\caption{Nelson--Siegelモデル関連の主な年表（案）}
+\label{tab:timeline}
+\small
+\begin{tabular}{cl}
+\toprule
+年 & 出来事 \\
+\midrule
+1971 & \citet{McCulloch1971}：多項式スプラインによる割引関数の推定 \\
+1977 & \citet{Vasicek1977}：短期金利の確率過程に基づく均衡モデル \\
+1982 & \citet{VasicekFong1982}：指数スプライン \\
+1985 & \citet{CIR1985}：CIRモデル \\
+1987 & \textbf{\citet{NelsonSiegel1987}：NSモデルの提案} \\
+1991 & \citet{LittermanScheinkman1991}：主成分分析による水準・傾き・曲率 \\
+1992 & \citet{HJM1992}：HJMフレームワーク \\
+1994 & \citet{Svensson1994}：第2のこぶを加えたNSS（Svensson）モデル \\
+1999 & \citet{BjorkChristensen1999}，\citet{Filipovic1999}：NS族と無裁定の整合性 \\
+2005 & \citet{BIS2005}：各国中央銀行の曲線推定手法の調査 \\
+2006 & \citet{DieboldLi2006}：動学的NS（DNS），\citet{DRA2006}：状態空間表現とマクロ経済 \\
+2007 & \citet{GSW2007}：FRBの米国債イールドカーブ（Svensson型） \\
+2011 & \citet{CDR2011}：無裁定NS（AFNS）モデル \\
+2013 & \citet{DieboldRudebusch2013}：DNSアプローチの教科書 \\
+2015 & \citet{Krippner2015}：ゼロ金利制約下のシャドーレートNSモデル \\
+2016 & \citet{MiyakeHattori2016}：日本の国債・準ソブリン債のカーブ推定の動向 \\
+2024 & \citet{RichmanScognamiglio2024}：深層学習による複数イールドカーブのモデリング \\
+2025 & \citet{OpschoorVanderWel2025}：滑らかなシャドーレートDNS \\
+2026 & \citet{KooikerEtAl2026}：ニューラルネットを因子負荷に用いるNS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{イールドカーブの基礎概念}\label{sec:intro}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：以降の講で使う記法と，「なぜイールドカーブを関数で表したいのか」という問題意識を共有する．
+
+\textbf{内容}：
+\begin{itemize}
+  \item 割引関数 $P(m)$，スポットレート（ゼロクーポン利回り）$y(m)$，瞬間フォワードレート $f(m)$ の定義と相互関係
+  \begin{equation}
+    P(m) = \exp\bigl(-m\,y(m)\bigr), \qquad
+    y(m) = \frac{1}{m}\int_0^m f(u)\,du, \qquad
+    f(m) = -\frac{\partial}{\partial m}\log P(m).
+  \end{equation}
+  \item 観測できるのは利付債の価格であり，ゼロクーポン・イールドは直接観測できない → 「曲線推定」という問題が生じる
+  \item イールドカーブの典型的な形状（順イールド・逆イールド・こぶ型・S字型）とその経済的背景（期待仮説，タームプレミアム）の簡単な紹介
+  \item イールドカーブモデルの2つの方向性：
+  \begin{itemize}
+    \item 統計的・記述的（curve fitting）アプローチ：スプライン，NS等
+    \item 理論的（均衡・無裁定）アプローチ：Vasicek，CIR，アフィン・モデル，HJM
+  \end{itemize}
+  NSはその「中間」に位置づけられることを予告する（\citealp[第1章]{DieboldRudebusch2013}の整理を借用）
+\end{itemize}
+
+\textbf{文献ガイド}：\citet{DieboldRudebusch2013} 第1章．日本語では，日本国債市場とイールドカーブの基礎を実務・学術の両面から解説した\citet{Hattori2023book}（とくに第2章・第10章），イールドカーブの決定要因に関する学術論文のサーベイである\citet{Hattori2019}が入口として読みやすい．
+\end{plan}
+
+% ============================================================
+\section{前史：Nelson--Siegel以前}\label{sec:prehistory}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：NSが何を解決しようとしたのかを，当時の研究状況から明らかにする．
+
+\textbf{内容}：
+\begin{itemize}
+  \item \textbf{スプライン法}：\citet{McCulloch1971,McCulloch1975}の多項式スプライン，\citet{VasicekFong1982}の指数スプライン，\citet{ChambersCarletonWaldman1984}の多項式近似
+  \begin{itemize}
+    \item 柔軟だが，ノット選択に依存し，長期側で発散・振動しやすい（フォワードレートが不安定）
+  \end{itemize}
+  \item \textbf{ブートストラップ法}：\citet{FamaBliss1987}の unsmoothed Fama--Bliss 法
+  \item \textbf{均衡モデル}：\citet{Vasicek1977}，\citet{CIR1985}
+  \begin{itemize}
+    \item 理論的に整合的だが，1ファクターでは観測される多様な形状を再現しにくい
+  \end{itemize}
+  \item 問題意識の整理：「少ないパラメータで，典型的な形状を全部表現でき，長期側で振る舞いが安定する関数形」が求められていた → \textbf{parsimony（節約性）}
+  \item（補足）同時期の主成分分析による知見：\citet{LittermanScheinkman1991}が示した水準・傾き・曲率の3因子構造．NSとの関係は\cref{sec:interpretation}で再訪
+\end{itemize}
+
+\textbf{文献ガイド}：曲線推定手法の比較は\citet{Bliss1997}，各国中銀の手法は\citet{BIS2005}．日本の国債・準ソブリン債を対象としたイールドカーブ推定の動向は\citet{MiyakeHattori2016}が簡潔にまとめている．日本国債を用いた手法比較の本格的な研究として\citet{KikuchiShintani2012}，正則化回帰による推定として\citet{KawasakiAndo2002}がある．
+\end{plan}
+
+% ============================================================
+\section{Nelson--Siegelモデルの誕生と導出}\label{sec:ns}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：原論文\citep{NelsonSiegel1987}の発想を追い，モデルの式がどこから来たかを理解する．
+
+\textbf{内容}：
+\begin{itemize}
+  \item \textbf{出発点}：期待仮説の下ではフォワードレートは将来のスポットレートの期待値であり，スポットレートが2階線形微分方程式の解で表されるなら，フォワードレートは指数関数の和で書けるはず，という発想
+  \item 特性方程式が\textbf{実数の重根}を持つ場合を考えると
+  \begin{equation}
+    f(m) = \beta_0 + \beta_1 \exp\left(-\frac{m}{\tau}\right) + \beta_2 \frac{m}{\tau}\exp\left(-\frac{m}{\tau}\right)
+    \label{eq:ns-forward}
+  \end{equation}
+  \item スポットレートはフォワードレートの平均として
+  \begin{equation}
+    y(m) = \beta_0 + (\beta_1+\beta_2)\frac{1-e^{-m/\tau}}{m/\tau} - \beta_2 e^{-m/\tau}
+    \label{eq:ns-yield}
+  \end{equation}
+  \item 極限の性質：$m\to\infty$ で $y\to\beta_0$（長期金利），$m\to 0$ で $y\to\beta_0+\beta_1$（短期金利）
+  \item 原論文の実証：米国T-billデータ（1981--83年）への適用，$\tau$ のグリッドサーチ＋OLSという推計法，高い決定係数，長期債価格の予測への応用 \todo{原論文の数値・データ期間を確認}
+  \item 原論文の\textbf{パラメータ表記}と，後の\citet{DieboldLi2006}の表記（$\lambda = 1/\tau$，因子の並べ替え）の対応表を示す
+\end{itemize}
+
+\textbf{付録に回す内容}：2階微分方程式の解から\eqref{eq:ns-forward}を得る計算（\cref{app:ode}），\eqref{eq:ns-yield}の積分計算と $m\to 0$ での極限（\cref{app:integral}）．
+
+\textbf{文献ガイド}：\citet{NelsonSiegel1987}は短く読みやすいので一読を推奨．
+\end{plan}
+
+% ============================================================
+\section{3因子の解釈：水準・傾き・曲率}\label{sec:interpretation}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：NSモデルが「なぜ使われ続けるのか」の核心である，パラメータの経済的解釈を説明する．
+
+\textbf{内容}：
+\begin{itemize}
+  \item \citet{DieboldLi2006}の表記
+  \begin{equation}
+    y(\tau) = \beta_1 + \beta_2\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau}\right)
+            + \beta_3\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau} - e^{-\lambda\tau}\right)
+    \label{eq:dl}
+  \end{equation}
+  \item 因子負荷の形状（\cref{fig:loadings}）：
+  \begin{itemize}
+    \item $\beta_1$：全年限に一様 → \textbf{水準（level）}
+    \item $\beta_2$：短期で大きく長期で0に減衰 → \textbf{傾き（slope）}（$-\beta_2$ が「長短スプレッド」に対応）
+    \item $\beta_3$：中期で最大 → \textbf{曲率（curvature）}
+  \end{itemize}
+  \item 減衰パラメータ $\lambda$ の役割：曲率負荷が最大となる年限を決める．\citet{DieboldLi2006}は30ヶ月で最大となる $\lambda=0.0609$（月単位）に固定
+  \item 主成分分析\citep{LittermanScheinkman1991}との対応：データから得た主成分とNS因子がよく対応すること，ただしNSは関数形を先に与えている点が違う
+  \item 経済的解釈：水準 ↔ インフレ期待，傾き ↔ 景気循環・金融政策スタンス\citep{DRA2006}
+  \item 日本の低金利環境では，$\lambda$ 自体の変動がタームプレミアムや金融政策と関係するという研究がある\citep{KoedaSekine2020,Sekine2021}
+\end{itemize}
+
+\textbf{付録で補う点}：因子負荷の単調性・極値の厳密な導出と「$\lambda=0.0609$ で30ヶ月」の数値的確認（\cref{app:loadings}）．
+\end{plan}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.75\textwidth, height=6cm,
+  xlabel={満期（月）}, ylabel={因子負荷},
+  xmin=0, xmax=120, ymin=0, ymax=1.1,
+  legend pos=north east, legend cell align=left,
+  grid=major, grid style={dotted}
+]
+\addplot[thick, black, domain=0:120, samples=2] {1};
+\addlegendentry{水準 $\beta_1$}
+\addplot[thick, blue, dashed, domain=0.01:120, samples=120] {(1-exp(-0.0609*x))/(0.0609*x)};
+\addlegendentry{傾き $\beta_2$}
+\addplot[thick, red, dashdotted, domain=0.01:120, samples=120] {(1-exp(-0.0609*x))/(0.0609*x) - exp(-0.0609*x)};
+\addlegendentry{曲率 $\beta_3$}
+\end{axis}
+\end{tikzpicture}
+\caption{Nelson--Siegelモデルの因子負荷（$\lambda=0.0609$，\citet{DieboldLi2006}の設定）}
+\label{fig:loadings}
+\end{figure}
+
+% ============================================================
+\section{静学的拡張：Svenssonモデルとその仲間}\label{sec:extension}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：NSの柔軟性の限界と，それを補うための拡張を紹介する．
+
+\textbf{内容}：
+\begin{itemize}
+  \item NSの限界：こぶが1つしか作れない，長期側（20〜30年）のフィットが悪い場合がある
+  \item \textbf{Svensson（NSS）モデル}\citep{Svensson1994}：第2の曲率項を追加
+  \begin{equation}
+    y(m) = \beta_0 + \beta_1\frac{1-e^{-m/\tau_1}}{m/\tau_1}
+         + \beta_2\left(\frac{1-e^{-m/\tau_1}}{m/\tau_1}-e^{-m/\tau_1}\right)
+         + \beta_3\left(\frac{1-e^{-m/\tau_2}}{m/\tau_2}-e^{-m/\tau_2}\right)
+  \end{equation}
+  金融政策分析（フォワードレートからの期待の抽出）が動機であったこと
+  \item その他の拡張：\citet{Bliss1997}の拡張NS，\citet{BjorkChristensen1999}の5因子版，\citet{CDR2009}の一般化NS，\citet{DeRezendeFerreira2013}の5因子モデル
+  \item 拡張とトレードオフ：柔軟性 vs パラメータ識別性・推計の安定性（\cref{sec:estimation}への伏線）
+  \item 系譜図（TikZ）：NS → NSS / 一般化NS → DNS → AFNS / シャドーレートNS
+\end{itemize}
+\end{plan}
+
+% ============================================================
+\section{動学化：Dynamic Nelson--Siegelモデル}\label{sec:dns}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：「1時点の曲線フィット」から「時系列モデル」への転換点となった\citet{DieboldLi2006}を中心に説明する．
+
+\textbf{内容}：
+\begin{itemize}
+  \item 発想：各時点のクロスセクションで推定した $(\beta_{1t},\beta_{2t},\beta_{3t})$ を\textbf{時変の潜在因子}とみなす
+  \item \textbf{2段階推計}\citep{DieboldLi2006}：(1) $\lambda$ を固定して各時点でOLS，(2) 推計された因子をAR(1)/VARで予測
+  \item \textbf{状態空間表現}\citep{DRA2006}：
+  \begin{align}
+    \bm{y}_t &= \Lambda(\lambda)\,\bm{f}_t + \bm{\varepsilon}_t, \\
+    \bm{f}_t - \bm{\mu} &= A(\bm{f}_{t-1}-\bm{\mu}) + \bm{\eta}_t
+  \end{align}
+  カルマンフィルタによる1段階最尤推計，マクロ変数（インフレ率，稼働率，政策金利）を状態に加えたマクロ・ファイナンス分析
+  \item 発展：
+  \begin{itemize}
+    \item 国際的なイールドカーブの共通因子\citep{DieboldLiYue2008}
+    \item 時変 $\lambda$・時変ボラティリティ\citep{KoopmanMalleeVanderWel2010}
+    \item 社債への応用\citep{YuZivot2011}，ベイズ推計\citep{LauriniHotta2010}
+  \end{itemize}
+\end{itemize}
+
+\textbf{付録で補う点}：状態空間モデルとカルマンフィルタの式，2段階推計における生成回帰量（generated regressor）の問題（\cref{app:statespace}）．
+
+\textbf{文献ガイド}：\citet{DieboldRudebusch2013} 第2〜4章がこの講の内容を網羅している．
+\end{plan}
+
+% ============================================================
+\section{無裁定条件との関係}\label{sec:noarbitrage}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：「NSは理論的に正しいのか？」という問いに対する研究の流れを，数学的詳細に深入りせずに紹介する．
+
+\textbf{内容}：
+\begin{itemize}
+  \item 問題提起：NSは純粋に統計的なモデルであり，無裁定が保証されていない
+  \item \textbf{否定的結果}：
+  \begin{itemize}
+    \item \citet{BjorkChristensen1999}：フォワードカーブ族と金利ダイナミクスの「整合性（consistency）」の概念
+    \item \citet{Filipovic1999}：NS族と整合的な非自明なHJM型（伊藤過程）金利モデルは存在しない
+  \end{itemize}
+  \item 背景知識としてのアフィン期間構造モデル\citep{DaiSingleton2000,Duffee2002}を簡潔に紹介
+  \item \textbf{AFNSモデル}\citep{CDR2011}：アフィン無裁定モデルの因子負荷を特定の形に制約するとNSの負荷が得られ，差は満期のみに依存する\textbf{yield-adjustment term}だけになる
+  \begin{equation}
+    y_t(\tau) = X_t^1 + X_t^2\frac{1-e^{-\lambda\tau}}{\lambda\tau} + X_t^3\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau}-e^{-\lambda\tau}\right) - \frac{C(\tau)}{\tau}
+  \end{equation}
+  \item 実証的な問い：「NSはどれくらい無裁定から離れているか」\citep{CoroneoNyholmVidovaKoleva2011}．統計的には大きく乖離しない，という結論
+  \item 予測において無裁定制約は役に立つのか：\citet{JSZ2011}，\citet{Duffee2011WP}の議論
+  \item ゼロ金利制約・マイナス金利下のシャドーレートNS\citep{Krippner2015}（\cref{sec:recent}で再訪）
+\end{itemize}
+
+\textbf{付録で補う点}：HJMドリフト条件と「整合性」の定義，Filipovićの定理の主張（\cref{app:consistency}），AFNSの因子負荷がリッカチ方程式から得られる計算（\cref{app:afns}）．
+\end{plan}
+
+% ============================================================
+\section{推計方法と数値的な落とし穴}\label{sec:estimation}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：実際にNS/NSSを推計しようとする読者が躓くポイントを整理する．
+
+\textbf{内容}：
+\begin{itemize}
+  \item 何を最小化するか：利回り誤差 vs 価格誤差（デュレーション加重），データの選択（流動性の低い銘柄の扱い）\citep{BIS2005,GSW2007}
+  \item 非線形性：$\lambda$（$\tau$）を推計すると非線形最小二乗となり，局所解・初期値依存が生じる
+  \begin{itemize}
+    \item 対処：$\lambda$ のグリッドサーチ＋OLS（原論文の方法），$\lambda$ の固定\citep{DieboldLi2006}，大域的最適化（差分進化など）\citep{GilliGrosseSchumann2010}
+  \end{itemize}
+  \item 多重共線性：$\lambda$ によっては傾きと曲率の負荷が強く相関し，$\beta$ の推計値が不安定になる\citep{AnnaertEtAl2013}（リッジ回帰による対処）．NSSでは $\tau_1\approx\tau_2$ で識別不能
+  \item パラメータの時系列的安定性\citep{CairnsPritchard2001}
+  \item 実装上のTips：Pythonなどでの簡単な推計例（付録に掲載予定）\todo{コード例を付録に入れるか決める}
+\end{itemize}
+
+\textbf{付録で補う点}：価格誤差とデュレーション加重利回り誤差の近似的同値性（\cref{app:objective}），識別性の問題とパラメータ制約（\cref{app:identification}）．
+\end{plan}
+
+% ============================================================
+\section{推計精度と予測力：実証研究のまとめ}\label{sec:accuracy}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：「NSはどのくらい当たるのか」を，(a) クロスセクションのフィット，(b) 時系列予測，の2つの観点から実証研究をもとに整理する．
+
+\textbf{内容}：
+\begin{itemize}
+  \item \textbf{(a) 曲線フィットの精度}
+  \begin{itemize}
+    \item 手法間比較：スプライン vs NS vs NSS \citep{Bliss1997,BolderStreliski1999}
+    \item 中央銀行の比較\citep{BIS2005}：多くの中銀がNS/NSSを採用，一部（英国など）はスプライン \todo{日本銀行・財務省の手法を確認}
+    \item 日本国債での比較：\citet{KikuchiShintani2012}（NS/NSS・スプライン等の比較），超低金利下での推定\citep{Kikuchi2019}，日本の推定事例の整理\citep{MiyakeHattori2016}
+    \item 日次データでの $\lambda$ 固定（線形）vs 毎期推定（非線形）：日本では非線形推定で精度が大きく改善し，とくに2010年代の低金利期で顕著\citep{Sekine2021}
+    \item 典型的なフィット誤差の水準（数bp程度）と，誤差が大きくなる局面（短期・超長期，危機時）
+  \end{itemize}
+  \item \textbf{(b) 予測力}
+  \begin{itemize}
+    \item \citet{DieboldLi2006}：1ヶ月先ではランダムウォークと同程度，6〜12ヶ月先では優位
+    \item その後の追試：サンプル期間に依存し，ランダムウォークに勝てない期間もある\citep{DePooter2007} \todo{追試論文を追加調査}
+    \item 無裁定制約（AFNS）は予測を改善するか\citep{CDR2011,Duffee2011WP}
+  \end{itemize}
+  \item 主要結果をまとめた比較表（論文・データ・期間・比較対象・結論）を作成
+\end{itemize}
+\end{plan}
+
+% ============================================================
+\section{実務での利用}\label{sec:practice}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：NSが「現役」であることを，公的機関・市場実務での利用例から示す．
+
+\textbf{内容}：
+\begin{itemize}
+  \item \textbf{中央銀行・公的機関}：FRBの米国債カーブ\citep{GSW2007}，ECBのユーロ圏イールドカーブ（Svensson，日次公表），BIS調査\citep{BIS2005}，カナダ銀行での比較検討\citep{BolderStreliski1999}
+  \item \textbf{日本}：日本国債・準ソブリン債のイールドカーブ推定の動向\citep{MiyakeHattori2016}，実務家・研究者による推定事例 \todo{日本銀行・財務省・日本証券業協会などの公表カーブの推定手法を確認}
+  \item \textbf{資産運用・リスク管理}：水準・傾き・曲率による金利リスクの分解．グリッド・ポイント・センシティビティやキー・レート・デュレーションとの比較（\citealp{Hattori2023book}の金利リスクの章を参照）\todo{具体的な文献を探す}
+  \item NSが使われにくい場面：デリバティブの時価評価（市場レートを正確に通す必要があるためブートストラップ・スプラインが主流）との対比
+\end{itemize}
+\end{plan}
+
+% ============================================================
+\section{近年の展開}\label{sec:recent}
+% ============================================================
+
+\begin{plan}
+\textbf{狙い}：2010年代以降の研究の流れを5つのテーマに分けて紹介し，最新研究への入口とする．各テーマについて「何が問題で」「NSをどう拡張したか」「何がわかったか」を1段落ずつで説明する．
+\end{plan}
+
+\subsection{ゼロ金利制約・マイナス金利とシャドーレート}
+\begin{plan}
+\begin{itemize}
+  \item 問題：通常のDNS/AFNSはガウス型なので金利が負になり得る．ゼロ金利近傍では短期側の動きが止まり，因子の解釈やボラティリティの推定が歪む
+  \item シャドーレートの発想\citep{Black1995}：観測される短期金利 $r_t=\max(s_t, 0)$，$s_t$ は負にもなり得る潜在金利
+  \item \textbf{シャドーレートNS}：\citet{Krippner2013,Krippner2015}のK-ANSM，\citet{ChristensenRudebusch2015}による日本国債への適用（シャドーレートAFNSの推定）
+  \item シャドーレートは金融政策スタンスの指標としても利用された\citep{Krippner2013,WuXia2016}
+  \item 最新：ゼロ下限を滑らかに課したシャドーレートDNS\citep{OpschoorVanderWel2025}．DNSより当てはまり・予測が改善し，シャドーレート・アフィンモデルとも遜色ない
+  \item 日本の低金利環境：$\lambda$ の変動とタームプレミアム\citep{KoedaSekine2020}，日次データによるQQE・マイナス金利・YCCの影響の分析\citep{Sekine2021}，超低金利下のゼロクーポン推定\citep{Kikuchi2019}
+\end{itemize}
+\end{plan}
+
+\subsection{時変パラメータ・確率的ボラティリティ・レジームスイッチ}
+\begin{plan}
+\begin{itemize}
+  \item $\lambda$ やボラティリティの時変化\citep{KoopmanMalleeVanderWel2010}，時変VARによるDNS（英国のグレート・モデレーション）\citep{BianchiMumtazSurico2009}
+  \item 確率的ボラティリティ付きNSのベイズ推定\citep{HautschYang2012,LauriniHotta2010}
+  \item マルコフ・スイッチングDNS\citep{HeviaEtAl2015,LevantMa2017}：景気局面や政策レジームで因子の平均・持続性・$\lambda$ が変わる
+\end{itemize}
+\end{plan}
+
+\subsection{データリッチ環境とマクロ情報}
+\begin{plan}
+\begin{itemize}
+  \item 多数のマクロ変数の因子をNS因子の予測に使う：\citet{Monch2008}（無裁定FAVAR），\citet{ExterkateEtAl2013}（factor-augmented NS）
+  \item イールドカーブに「スパンされない」マクロ因子\citep{CoroneoGiannoneModugno2016}
+  \item 多国間・グローバル因子\citep{DieboldLiYue2008}の発展
+\end{itemize}
+\end{plan}
+
+\subsection{関数データ解析・機械学習との融合}
+\begin{plan}
+\begin{itemize}
+  \item 関数データとしてのイールドカーブ：関数動学因子モデルはNSの因子負荷をデータから推定する一般化とみなせる\citep{HaysShenHuang2012}
+  \item 機械学習による債券リスクプレミアムの予測\citep{BianchiBuchnerTamoni2021}（NSそのものではないが比較対象として重要）
+  \item 深層学習による複数イールドカーブの同時モデリングと区間予測\citep{RichmanScognamiglio2024}
+  \item \textbf{ニューラルNS}：固定の因子負荷をニューラルネットで置き換え，水準・傾き・曲率の解釈性を保ちつつ柔軟性を高める試み\citep{KooikerEtAl2026}
+  \item 論点：解釈性・節約性というNSの長所をどこまで保つか．NSは「強いベースライン」として残り続けている
+\end{itemize}
+\end{plan}
+
+\subsection{日本国債への応用研究}
+\begin{plan}
+\begin{itemize}
+  \item 日本の推定研究の流れ：\citet{KawasakiAndo2002}，\citet{KikuchiShintani2012}，\citet{MiyakeHattori2016}，\citet{Kikuchi2019}
+  \item NSによる日本の低金利・非伝統的金融政策の分析：\citet{KoedaSekine2020}，\citet{Sekine2021}
+  \item イールドカーブの決定要因（期待仮説・タームプレミアム・需給）に関する日本国債の研究サーベイ\citep{Hattori2019}
+  \item \todo{2022年以降の日本国債（YCC終了後）を対象とした研究を追加調査}
+\end{itemize}
+\end{plan}
+
+% ============================================================
+\section{まとめと文献ガイド}\label{sec:conclusion}
+% ============================================================
+
+\begin{plan}
+\textbf{内容}：
+\begin{itemize}
+  \item NSモデルが長く使われる理由のまとめ：節約性，解釈可能性，長期での安定性，拡張の容易さ
+  \item 弱点のまとめ：無裁定の非保証，柔軟性の限界，推計の不安定性，ゼロ金利制約への非対応
+  \item \textbf{読書ガイド}（レベル別）：
+  \begin{itemize}
+    \item まず読む：\citet{NelsonSiegel1987}，\citet{DieboldLi2006}
+    \item 日本語で背景をつかむ：\citet{Hattori2023book}，\citet{Hattori2019}，\citet{MiyakeHattori2016}
+    \item 体系的に学ぶ：\citet{DieboldRudebusch2013}
+    \item 実務・推計：\citet{BIS2005}，\citet{GSW2007}，\citet{GilliGrosseSchumann2010}，\citet{KikuchiShintani2012}
+    \item 理論：\citet{Filipovic1999}，\citet{CDR2011}
+    \item 最近の研究：\citet{Krippner2015}，\citet{OpschoorVanderWel2025}，\citet{KooikerEtAl2026}
+  \end{itemize}
+\end{itemize}
+\end{plan}
+
+\appendix
+% ============================================================
+\section{付録：本文で省略した詳細}\label{sec:appendix}
+% ============================================================
+
+\begin{plan}
+本文では結果と直観だけを述べた点について，計算・定理の主張・前提条件を補う．各節は独立に読めるようにし，本文の対応箇所から参照する．厳密な証明は原典に委ね，証明の方針と「どこで何の仮定が効くか」を示すことを目標とする．
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{2階線形微分方程式とNSフォワードカーブ}\label{app:ode}
+\begin{plan}
+\begin{itemize}
+  \item \citet{NelsonSiegel1987}の動機：スポットレートが2階定数係数線形常微分方程式で生成されるなら，フォワードレート（期待仮説の下で将来のスポットレートの期待値）も同じ方程式の解になる
+  \item 特性方程式の根 $\rho_1,\rho_2$ による場合分け：
+  \begin{itemize}
+    \item 相異なる実根：$f(m)=\beta_0+\beta_1 e^{-m/\tau_1}+\beta_2 e^{-m/\tau_2}$
+    \item 重根 $\rho_1=\rho_2=-1/\tau$：$f(m)=\beta_0+\beta_1 e^{-m/\tau}+\beta_2 (m/\tau)e^{-m/\tau}$ → \eqref{eq:ns-forward}
+    \item 複素根：振動解（経済的に不自然な振動を生むため採用されない）
+  \end{itemize}
+  \item 相異なる根の場合は過剰パラメータ化になりやすい（$\tau_1\approx\tau_2$ で識別困難）ため，原論文は重根の場合を採用した．重根の解は相異なる根の解の極限 $\tau_2\to\tau_1$ として得られる（ロピタルの定理）ことを示す
+  \item 注意：「期待仮説の下での微分方程式」は動機づけにすぎず，NSを経済理論から厳密に導いたわけではない点を明記する
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{スポットレートの導出と極限}\label{app:integral}
+\begin{plan}
+\begin{itemize}
+  \item $y(m)=\frac{1}{m}\int_0^m f(u)\,du$ に\eqref{eq:ns-forward}を代入し，部分積分
+  \[
+    \int_0^m \frac{u}{\tau}e^{-u/\tau}\,du = \tau\left(1-e^{-m/\tau}\right) - m e^{-m/\tau}
+  \]
+  を用いて\eqref{eq:ns-yield}を得る計算
+  \item $m\to0$ の極限：$\frac{1-e^{-x}}{x}\to1$，$e^{-x}\to1$ より $y(0^+)=f(0)=\beta_0+\beta_1$．$y$ は $m=0$ で連続拡張でき，$[0,\infty)$ 上で $C^\infty$
+  \item $m\to\infty$：$y(m)\to\beta_0$，$f(m)\to\beta_0$．収束速度は指数的（スプラインとの対比：外挿の安定性）
+  \item 割引関数 $P(m)=\exp(-m\,y(m))$ が $P(0)=1$ を満たし，$\beta_0>0$ なら $P(m)\to0$ となること
+  \item 原論文表記 $(\beta_0,\beta_1,\beta_2,\tau)$ と\citet{DieboldLi2006}表記 $(\beta_1,\beta_2,\beta_3,\lambda)$ の変換：$\lambda=1/\tau$，DLの $\beta_2$（傾き）$=$ 原論文の $\beta_1$，DLの $\beta_3$（曲率）$=$ 原論文の $\beta_2$ であり，\eqref{eq:ns-yield}の $(\beta_1+\beta_2)$ の項を並べ替えると\eqref{eq:dl}になることを確認
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{因子負荷の性質}\label{app:loadings}
+\begin{plan}
+\begin{itemize}
+  \item $x=\lambda\tau$ とおき，$h_2(x)=\frac{1-e^{-x}}{x}$，$h_3(x)=h_2(x)-e^{-x}$ とする
+  \item $h_2$ は $(0,\infty)$ で狭義単調減少，$h_2(0^+)=1$，$h_2(\infty)=0$（$e^{x}>1+x$ を用いた証明）
+  \item $h_3$ は $h_3(0^+)=0$，$h_3(\infty)=0$，$h_3>0$ で，ただ1つの最大点 $x^*$ を持つ．一階条件
+  \[
+    h_3'(x)=0 \iff e^{x} = 1 + x + x^2
+  \]
+  の正の解として $x^*\approx 1.7933$，最大値 $h_3(x^*)\approx 0.2984$
+  \item したがって曲率負荷が満期 $\tau^*$（月）で最大となる $\lambda$ は $\lambda=x^*/\tau^*$．$\tau^*=30$ なら $\lambda\approx0.0598$．\citet{DieboldLi2006}の $\lambda=0.0609$ では最大点は約29.4ヶ月となる（「約30ヶ月」の意味）\todo{原論文の記述と照合}
+  \item 傾き負荷と曲率負荷の相関：満期グリッドを固定したとき，$\lambda$ が極端に大きい／小さいと $h_2$ と $h_3$ のベクトルがほぼ平行になる → \cref{app:identification}の多重共線性
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{推計の目的関数：価格誤差と利回り誤差}\label{app:objective}
+\begin{plan}
+\begin{itemize}
+  \item 利付債 $i$ の理論価格 $\hat P_i(\bm\theta)=\sum_k c_{ik}\exp\bigl(-m_{ik}\,y(m_{ik};\bm\theta)\bigr)$
+  \item 価格誤差最小化 $\min_{\bm\theta}\sum_i w_i\bigl(P_i-\hat P_i(\bm\theta)\bigr)^2$ と利回り誤差最小化の関係：一次近似 $P_i-\hat P_i\approx -D_i^{\mathrm{mod}}P_i\,(y_i-\hat y_i)$ より，重み $w_i=1/(D_i^{\mathrm{mod}}P_i)^2$ の価格誤差最小化は利回り誤差最小化に近似的に一致\citep{BIS2005,GSW2007}
+  \item 重みなしの価格誤差では長期債の誤差が過大に効き，短期のフィットが悪化することの説明
+  \item 利付債利回り（最終利回り）とスポットレートの区別：最終利回りに直接NSを当てはめることの問題点（クーポン効果）
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{識別性とパラメータ制約}\label{app:identification}
+\begin{plan}
+\begin{itemize}
+  \item $\lambda$ を固定すれば $\bm y=H(\lambda)\bm\beta+\bm\varepsilon$ は線形回帰で，$\hat{\bm\beta}(\lambda)=(H^\top H)^{-1}H^\top\bm y$．集中化（profile）した残差平方和 $S(\lambda)$ を1次元で最小化する方法が原論文のグリッドサーチの正体
+  \item $H(\lambda)^\top H(\lambda)$ の条件数が $\lambda\to0$，$\lambda\to\infty$ で発散すること（多重共線性）\citep{AnnaertEtAl2013}
+  \item NSSの非識別性：$\tau_1=\tau_2$ のとき2つの曲率項が一致し $\beta_2,\beta_3$ は和しか識別されない．$\tau_1\approx\tau_2$ の近傍で $\beta_2,\beta_3$ が大きな逆符号の値をとる現象
+  \item 実務で課される制約：$\beta_0>0$，$\beta_0+\beta_1>0$（短期金利が正），$\tau>0$ など\citep{GilliGrosseSchumann2010}．マイナス金利期には $\beta_0+\beta_1>0$ の制約を外す必要
+  \item 目的関数の非凸性と大域的最適化（差分進化，粒子群など）の位置づけ
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{状態空間表現とカルマンフィルタ}\label{app:statespace}
+\begin{plan}
+\begin{itemize}
+  \item \citet{DRA2006}の線形ガウス状態空間モデル：観測方程式 $\bm y_t=\Lambda(\lambda)\bm f_t+\bm\varepsilon_t$，$\bm\varepsilon_t\sim N(0,H)$，状態方程式 $\bm f_t-\bm\mu=A(\bm f_{t-1}-\bm\mu)+\bm\eta_t$，$\bm\eta_t\sim N(0,Q)$
+  \item カルマンフィルタの予測・更新の式と，予測誤差分解による対数尤度
+  \item 推定するパラメータ数（$H$ を対角にする等の制約）と識別
+  \item 2段階推計の問題点：第1段階の推定誤差が第2段階で無視される（生成回帰量）．1段階推計との比較\citep{DRA2006}
+  \item マクロ変数を状態に加えた拡張（イールド・マクロモデル）の状態ベクトル
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{HJMドリフト条件と整合性}\label{app:consistency}
+\begin{plan}
+\begin{itemize}
+  \item HJM：リスク中立測度の下でフォワードレート $f(t,m)$（$m$ は残存期間，Musiela パラメータ化）が
+  \[
+    df(t,m)=\Bigl(\partial_m f(t,m)+\sigma(t,m)^\top\!\int_0^m\sigma(t,u)\,du\Bigr)dt+\sigma(t,m)^\top dW_t
+  \]
+  に従うことが無裁定の必要十分条件（ドリフト条件）
+  \item \textbf{整合性}\citep{BjorkChristensen1999}：パラメトリックな曲線族 $\mathcal G=\{G(\cdot;\bm z)\}$ と金利モデルが整合的とは，初期カーブが $\mathcal G$ に属するとき，以後のすべての時点でカーブが $\mathcal G$ に留まること（$\mathcal G$ の不変性）
+  \item 不変性の特徴づけ：ドリフト項とボラティリティ項が $\mathcal G$ の接空間に入るという条件
+  \item \textbf{Filipovićの結果}\citep{Filipovic1999}：NS族に対して整合的な伊藤過程型のHJMモデルを決定すると，パラメータ過程は本質的に確定的なものに限られる（非自明な確率的ダイナミクスと整合しない）\todo{定理の正確な主張（仮定・結論）を原典で確認}
+  \item 含意：DNSのように「NSの因子を確率過程にする」ことは，厳密には無裁定と両立しない．これが\cref{app:afns}のAFNSの動機
+  \item 補足：\citet{BjorkChristensen1999}では，NS族を拡張した族なら整合的なモデルが存在しうることも示されている
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{AFNSの導出の概略}\label{app:afns}
+\begin{plan}
+\begin{itemize}
+  \item 3因子ガウス型アフィンモデル：短期金利 $r_t=X^1_t+X^2_t$，リスク中立測度 $Q$ の下で
+  \[
+    d\bm X_t = K^Q(\bm\theta^Q-\bm X_t)\,dt+\Sigma\,d\bm W_t^Q,\qquad
+    K^Q=\begin{pmatrix}0&0&0\\0&\lambda&-\lambda\\0&0&\lambda\end{pmatrix}
+  \]
+  \item ゼロクーポン債価格 $P(t,\tau)=\exp\bigl(B(\tau)^\top\bm X_t+A(\tau)\bigr)$ と，$B,A$ が満たすリッカチ型常微分方程式
+  \[
+    B'(\tau)=-\bm\rho_1-(K^Q)^\top B(\tau),\qquad B(0)=0,\qquad \bm\rho_1=(1,1,0)^\top
+  \]
+  \item 解 $B_1=-\tau$，$B_2=-\frac{1-e^{-\lambda\tau}}{\lambda}$，$B_3=\tau e^{-\lambda\tau}-\frac{1-e^{-\lambda\tau}}{\lambda}$ より，利回り $y=-\frac{B^\top \bm X+A}{\tau}$ の因子負荷がちょうどNSの負荷になる
+  \item 定数項 $-A(\tau)/\tau$（\citet{CDR2011}の表記では yield-adjustment term $-C(\tau)/\tau$）は，$\Sigma$ に依存し絶対値は長期ほど大きい（凸性効果）．閉じた形は\citet{CDR2011}を参照
+  \item 実証上の含意：$\bm\theta^Q=0$ と置ける正規化，物理測度 $P$ 下のダイナミクスは自由に指定できること，DNSとの違いは定数項のみ
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{シャドーレートNSの概略}\label{app:shadow}
+\begin{plan}
+\begin{itemize}
+  \item \citet{Black1995}のオプション的解釈：$r_t=\max(s_t,0)=s_t+\max(-s_t,0)$．債券価格は「シャドー債」とコール・オプションの組合せ
+  \item \citet{Krippner2013,Krippner2015}の近似：シャドー・フォワードレート $f^s(t,\tau)$ と，その条件付き標準偏差 $\omega(\tau)$ を用いて
+  \[
+    f(t,\tau)\approx f^s(t,\tau)\,\Phi\!\left(\frac{f^s(t,\tau)}{\omega(\tau)}\right)+\omega(\tau)\,\phi\!\left(\frac{f^s(t,\tau)}{\omega(\tau)}\right)
+  \]
+  （$\Phi,\phi$ は標準正規分布の分布関数・密度）\todo{式の形と前提を原典で確認}
+  \item 非線形になるため，推定には拡張カルマンフィルタ等が必要
+  \item マイナス金利下ではゼロ下限を下限 $r_L<0$ に置き換える拡張
+\end{itemize}
+\end{plan}
+
+% ------------------------------------------------------------
+\subsection{Pythonによる推計例（任意）}\label{app:code}
+\begin{plan}
+\begin{itemize}
+  \item 公開データ（例：FRBの\citet{GSW2007}データ，財務省の国債金利情報）を用いた，$\lambda$ 固定OLSと非線形最小二乗の比較
+  \item 因子の時系列プロットとAR(1)予測の例
+  \item \todo{入れるか・使うデータを決める}
+\end{itemize}
+\end{plan}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

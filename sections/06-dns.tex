@@ -1,0 +1,68 @@
+% ============================================================
+\section{動学化：Dynamic Nelson--Siegelモデル}\label{sec:dns}
+% ============================================================
+
+もともとNSモデルは，ある1時点のイールドカーブを描くための道具だった．
+それを時系列モデルにして，金利の予測やマクロ経済の分析に使えるようにしたのが，\citet{DieboldLi2006}に始まる\textbf{Dynamic Nelson--Siegel（DNS）}モデルである．
+
+\subsection{発想：係数を時変の潜在因子とみなす}
+
+毎月のイールドカーブに\eqref{eq:dl}を当てはめれば，時点 $t$ ごとに係数 $(\beta_{1t},\beta_{2t},\beta_{3t})$ が得られる．
+\citet{DieboldLi2006}は，これを時間とともに動く潜在的な因子とみなし，その動きを時系列モデルで表すことにした．
+\begin{equation}
+  y_t(\tau) = \beta_{1t} + \beta_{2t}\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau}\right)
+            + \beta_{3t}\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau} - e^{-\lambda\tau}\right) + \varepsilon_t(\tau).
+  \label{eq:dns}
+\end{equation}
+因子負荷は時間がたっても変わらず，因子だけが動く．
+計量経済学でおなじみの動学的因子モデルの因子負荷に，\eqref{eq:dl}という形の縛りをかけたものだと思えばよい．
+
+\subsection{2段階推計}
+
+推計の手順はとても簡単で，2段階に分かれている．
+まず $\lambda=0.0609$ に固定して，各時点 $t$ の利回りに最小二乗法を当てはめ，$(\hat\beta_{1t},\hat\beta_{2t},\hat\beta_{3t})$ を求める．
+次に，こうして得た因子の時系列にAR(1)モデル（あるいはVAR(1)モデル）を当てはめて $h$ 期先の因子を予測し，それを\eqref{eq:dns}に入れて $h$ 期先のイールドカーブを予測する．
+$\lambda$ を固定しているので1段階目はただの線形回帰で済み，非線形最適化の面倒（\cref{sec:estimation}）を避けられる．
+
+データは1985年から2000年までの米国債の月次の（平滑化していない）Fama--Bliss利回りである．
+1ヶ月先の予測ではランダムウォーク（来月の金利は今月と同じとする予測）と変わらなかったが，6ヶ月先や12ヶ月先ではランダムウォークをはじめ多くの比較対象を上回った．
+金利の予測でランダムウォークに勝つのは難しいとよく知られていたので，この結果は大きな注目を集めた．
+ただし，この結果がサンプル期間にかなり左右されることは\cref{sec:accuracy}で述べる．
+
+\subsection{状態空間表現}
+
+2段階推計は手軽だが，1段階目の推定誤差が2段階目で考慮されないという弱みがある．
+そこで\citet{DRA2006}は，DNSを線形ガウス型の\textbf{状態空間モデル}として書き直した．
+$N$ 個の満期の利回りを並べたベクトルを $\bm y_t$，因子のベクトルを $\bm f_t=(\beta_{1t},\beta_{2t},\beta_{3t})^\top$ とすると，
+\begin{align}
+  \bm{y}_t &= \Lambda(\lambda)\,\bm{f}_t + \bm{\varepsilon}_t, & \bm\varepsilon_t &\sim N(\bm 0, H), \label{eq:ss-obs}\\
+  \bm{f}_t - \bm{\mu} &= A(\bm{f}_{t-1}-\bm{\mu}) + \bm{\eta}_t, & \bm\eta_t &\sim N(\bm 0, Q) \label{eq:ss-state}
+\end{align}
+と書ける．
+ここで $\Lambda(\lambda)$ は\eqref{eq:dl}の因子負荷を並べた $N\times3$ 行列である．
+\eqref{eq:ss-obs}が観測方程式，\eqref{eq:ss-state}が状態方程式である．
+カルマンフィルタで尤度を計算すれば，$\lambda$ も含めたすべてのパラメータを最尤法で一度に推定できる（\cref{app:statespace}）．
+
+状態空間の形にしておくと，推定が効率的になるだけでなく，状態ベクトルにほかの変数を足してモデルを広げることもできる．
+\citet{DRA2006}は，稼働率，政策金利（FF金利），インフレ率の3つのマクロ変数を状態ベクトルに加えたイールド・マクロモデルを推定した．
+その結果，マクロ変数からイールドカーブへの影響は強いが，逆向きの影響は比較的弱いことがわかった．
+NSの因子を通してファイナンスとマクロ経済学をつなぐ，いわゆるマクロ・ファイナンス研究の代表的な仕事である．
+日本のデータでは，\citet{FujiiTakaoka2008}がNSの因子とマクロ経済変数を一緒に推計し，両者の関係を調べている．
+
+\subsection{その後の発展}
+
+扱いやすいこともあって，DNSはいろいろな方向に広げられた．
+\citet{DieboldLiYue2008}は，各国のイールドカーブのNS因子の背後に世界共通の因子があると考える階層的なモデルを作った．
+\citet{KoopmanMalleeVanderWel2010}は，$\lambda$ を時間とともに動かし，誤差項にGARCH型の変動するボラティリティを入れた状態空間モデルを提案している．
+\citet{YuZivot2011}は国債と社債のイールドカーブの予測にDNSを使い，\citet{LauriniHotta2010}はDNSのベイズ推計とその拡張を考えた．
+2010年代以降の流れは\cref{sec:recent}でまた取り上げる．
+
+\begin{guide}
+\begin{itemize}
+  \item \citet{DieboldLi2006}：DNSの原典．2段階推計と予測
+  \item \citet{DRA2006}：状態空間表現とマクロ・ファイナンス
+  \item \citet{FujiiTakaoka2008}：日本のデータでのNSとマクロ経済の実証分析
+  \item \citet{DieboldRudebusch2013} 第2〜4章：この講の内容をひととおり詳しく扱っている
+  \item 状態空間モデルとカルマンフィルタの式は\cref{app:statespace}
+\end{itemize}
+\end{guide}

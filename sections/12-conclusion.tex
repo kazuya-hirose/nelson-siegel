@@ -1,0 +1,39 @@
+% ============================================================
+\section{まとめと文献ガイド}\label{sec:conclusion}
+% ============================================================
+
+\subsection{NSモデルが使われ続ける理由}
+
+NSモデルの誕生から最近の研究までを駆け足でたどってきた．
+40年近く使われ続けているのは，次のような理由からだろう．
+
+まず，パラメータが3つか4つしかないのに，順イールド，逆イールド，こぶ型といったよくある形をどれも描ける（\cref{sec:ns}）．
+次に，係数が水準・傾き・曲率というわかりやすい意味を持ち，主成分分析で見つかる3因子やマクロ経済の変数ともつながっている（\cref{sec:interpretation}）．
+長期側では一定の値に落ち着くので外挿が安定し，フォワードカーブも滑らかである（\cref{sec:ns,sec:accuracy}）．
+そして，$\lambda$ を固定すれば線形モデルになるので，状態空間モデルにして動学化したり，マクロ変数を入れたり，無裁定にしたり，シャドーレートを組み込んだりといった拡張が素直にできる（\cref{sec:dns,sec:noarbitrage,sec:recent}）．
+
+\subsection{NSモデルの弱点}
+
+もちろん弱点もわかっている．
+理論の面では，NS族と整合的な自明でない無裁定モデルは存在しない（\cref{sec:noarbitrage}）．
+ただ，実際のデータでのずれは小さく，AFNSで直すこともできる．
+形の面では，こぶが1つしか作れず，超長期側がうまく合わないことがある（\cref{sec:extension}）．
+推計の面では，$\lambda$ も推定しようとすると局所解や多重共線性に悩まされる（\cref{sec:estimation}）．
+標準的なモデルは金利がマイナスになることを防げないので，ゼロ金利のもとではそのままでは使いにくい（\cref{sec:recent}）．
+予測の面では，ランダムウォークに勝てるかどうかが時期によって変わる（\cref{sec:accuracy}）．
+
+最近の研究の多くは，NSのよさを損なわずにこうした弱点をどう埋めるか，という問題に取り組んでいるといってよい．
+
+\subsection{読書ガイド}
+
+最後に，目的別に読む文献を挙げておく．
+
+\begin{description}
+  \item[まず読む] \citet{NelsonSiegel1987}（原論文），\citet{DieboldLi2006}（DNSと予測）
+  \item[日本語で背景をつかむ] \citet{Hattori2023book}（日本国債市場の入門書），\citet{Hattori2019}（イールドカーブの決定要因のサーベイ），\citet{MiyakeHattori2016}（日本のカーブ推定の動向）
+  \item[体系的に学ぶ] \citet{DieboldRudebusch2013}（DNSアプローチの教科書．本稿の内容の多くを扱っている）
+  \item[実務・推計] \citet{BIS2005}，\citet{GSW2007}，\citet{GilliGrosseSchumann2010}，\citet{KikuchiShintani2012}
+  \item[理論] \citet{Filipovic1999}，\citet{BjorkChristensen1999}，\citet{CDR2011}
+  \item[最近の研究] \citet{Krippner2015}，\citet{OpschoorVanderWel2025}，\citet{KooikerEtAl2026}
+  \item[日本のデータでの応用] \citet{FujiiTakaoka2008}，\citet{Sekine2021}，\citet{KoedaSekine2022}，\citet{ChristensenRudebusch2015}，\citet{OiShiratsukaYoneyama2026}
+\end{description}

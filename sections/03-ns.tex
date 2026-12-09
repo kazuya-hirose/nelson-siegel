@@ -1,0 +1,131 @@
+% ============================================================
+\section{Nelson--Siegelモデルの誕生と導出}\label{sec:ns}
+% ============================================================
+
+\subsection{出発点：微分方程式の解としてのフォワードレート}
+
+\citet{NelsonSiegel1987}が出発点にしたのは期待仮説である．
+期待仮説のもとでは，フォワードレートは将来の短期金利の予想とみなせる．
+短期金利がなんらかの微分方程式に従って動くのなら，その予想であるフォワードレートも同じ微分方程式の解の形をしているだろう，と彼らは考えた．
+
+候補として選ばれたのは，形の自由度がそこそこあって，しかもいちばん簡単な2階の定数係数線形常微分方程式の解である．
+特性方程式が異なる2つの実数根を持つなら，フォワードレートは
+\begin{equation}
+  f(m) = \beta_0 + \beta_1 \exp\left(-\frac{m}{\tau_1}\right) + \beta_2 \exp\left(-\frac{m}{\tau_2}\right)
+  \label{eq:ns-distinct}
+\end{equation}
+となる．
+ところが実際に当てはめてみると，この形ではパラメータが多すぎて，$\tau_1$ と $\tau_2$ がうまく決まらなかった．
+そこで彼らは，特性方程式が\textbf{重根}を持つ場合の解
+\begin{equation}
+  f(m) = \beta_0 + \beta_1 \exp\left(-\frac{m}{\tau}\right) + \beta_2 \frac{m}{\tau}\exp\left(-\frac{m}{\tau}\right)
+  \label{eq:ns-forward}
+\end{equation}
+を使うことにした．
+これがNSモデルのフォワードカーブである．
+重根の場合の解は，異なる根の場合の解で $\tau_2\to\tau_1$ とした極限になっている（\cref{app:ode}）．
+
+なお，この微分方程式の話はあくまで動機づけで，NSモデルを経済理論からきちんと導いたわけではない．
+NSモデルのよさは導出の厳密さにあるのではなく，できあがった関数形の性質にある．
+このことは，\cref{sec:noarbitrage}で無裁定条件との関係を考えるときにも効いてくる．
+
+\subsection{スポットレート}
+
+\eqref{eq:spot-forward}に\eqref{eq:ns-forward}を代入して積分すると，スポットレートは
+\begin{equation}
+  y(m) = \beta_0 + (\beta_1+\beta_2)\frac{1-e^{-m/\tau}}{m/\tau} - \beta_2 e^{-m/\tau}
+  \label{eq:ns-yield}
+\end{equation}
+となる（計算は\cref{app:integral}）．
+これがNSモデルのイールドカーブである．
+パラメータは $(\beta_0,\beta_1,\beta_2,\tau)$ の4つだが，$\tau>0$ を決めてしまえば $y(m)$ は $\beta_0,\beta_1,\beta_2$ の線形関数になる．
+このことは推計のときに大いに助かる（\cref{sec:estimation}）．
+
+\subsection{極限での振る舞い}
+
+\eqref{eq:ns-yield}の両端を見ると，パラメータの意味がわかる．
+$m\to\infty$ とすると $y(m)\to\beta_0$ なので，$\beta_0$ は超長期の金利である．
+$m\to0$ では $(1-e^{-x})/x\to1$ より $y(m)\to\beta_0+\beta_1$ となり，$\beta_0+\beta_1$ が瞬間的な短期金利になる．
+$\beta_2$ は両端の値には効かず，中期のふくらみ（こぶ）の大きさを決める．
+$\tau$ は指数関数の減衰の速さで，短期側の影響が何年先まで残るか，こぶがどの年限に出るかを決めている．
+
+長期側では指数的に速く $\beta_0$ に近づくので，スプライン法で困った外挿の不安定さ（\cref{sec:prehistory}）は起こりようがない．
+中央銀行がNS系のモデルを好む理由の一つがここにある．
+
+$\beta_1,\beta_2$ の符号や大きさを変えれば，\cref{fig:ns-shapes}のように順イールド・逆イールド・こぶ型を描き分けられる．
+これだけの形をパラメータ4つで描けるというのが，NSモデルが「節約的」だといわれるゆえんである．
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.75\textwidth, height=6cm,
+  xlabel={満期（年）}, ylabel={スポットレート（\%）},
+  xmin=0, xmax=10, ymin=0, ymax=7,
+  legend pos=south east, legend cell align=left,
+  grid=major, grid style={dotted}
+]
+% lambda = 0.0609 per month = 0.7308 per year
+\addplot[thick, black, domain=0.01:10, samples=100]
+  {5 + (-3)*(1-exp(-0.7308*x))/(0.7308*x)};
+\addlegendentry{順イールド}
+\addplot[thick, blue, dashed, domain=0.01:10, samples=100]
+  {4 + 2*(1-exp(-0.7308*x))/(0.7308*x)};
+\addlegendentry{逆イールド}
+\addplot[thick, red, dashdotted, domain=0.01:10, samples=100]
+  {3.5 + (-1.5)*(1-exp(-0.7308*x))/(0.7308*x) + 6*((1-exp(-0.7308*x))/(0.7308*x) - exp(-0.7308*x))};
+\addlegendentry{こぶ型}
+\end{axis}
+\end{tikzpicture}
+\caption{NSモデルで描けるイールドカーブの形状の例（\eqref{eq:dl}の表記で $\lambda=0.7308$／年，すなわち月単位で0.0609）．
+順イールド：$(\beta_1,\beta_2,\beta_3)=(5,-3,0)$，逆イールド：$(4,2,0)$，こぶ型：$(3.5,-1.5,6)$．パラメータは説明のための例示である．}
+\label{fig:ns-shapes}
+\end{figure}
+
+\subsection{原論文の実証}
+
+\citet{NelsonSiegel1987}は，1981--83年の米国財務省短期証券（T-bill）の利回りデータにこのモデルを当てはめた．
+推計では，$\tau$ の値をいくつも試し，それぞれについて $\beta_0,\beta_1,\beta_2$ を最小二乗法で求めて，残差がいちばん小さくなる $\tau$ を選んでいる．
+$\tau$ を決めれば線形になる性質をうまく使ったやり方である．
+モデルは満期によるT-bill利回りの違いの96\%を説明した．
+さらに，推定した曲線をT-billの満期より先まで延ばして長期国債の価格を予測すると，実際の価格との相関は0.96になった．
+原論文はこれを，モデルが利回りと満期の関係の大事な性質をとらえている証拠だとしている．
+15ページほどの短い論文で，今読んでもわかりやすい．
+
+\subsection{2つの表記}
+
+後の文献では，\citet{DieboldLi2006}による次の表記が標準になっている．
+\begin{equation}
+  y(\tau) = \beta_1 + \beta_2\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau}\right)
+          + \beta_3\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau} - e^{-\lambda\tau}\right)
+  \label{eq:dl}
+\end{equation}
+満期を $\tau$，減衰パラメータを $\lambda$ と書いている．
+原論文の記号との対応は\cref{tab:notation}にまとめた．
+\eqref{eq:ns-yield}の $(\beta_1+\beta_2)$ の項をばらして並べ替えると\eqref{eq:dl}になる（\cref{app:integral}）．
+同じ $\tau$ が，原論文では減衰パラメータ，Diebold--Liでは満期を指しているので，文献を読むときは気をつけたい．
+以下では主に\eqref{eq:dl}の書き方を使う．
+
+\begin{table}[H]
+\centering
+\caption{NSモデルの2つの表記}
+\label{tab:notation}
+\begin{tabular}{lll}
+\toprule
+意味 & \citet{NelsonSiegel1987} & \citet{DieboldLi2006} \\
+\midrule
+満期 & $m$ & $\tau$ \\
+長期水準 & $\beta_0$ & $\beta_1$ \\
+短期成分（傾き） & $\beta_1$ & $\beta_2$ \\
+中期成分（曲率） & $\beta_2$ & $\beta_3$ \\
+減衰パラメータ & $\tau$ & $\lambda = 1/\tau$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{guide}
+\begin{itemize}
+  \item \citet{NelsonSiegel1987}：原論文．短いので一度目を通しておくとよい
+  \item 計算の詳細は\cref{app:ode,app:integral}
+\end{itemize}
+\end{guide}
